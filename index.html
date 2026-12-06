@@ -929,7 +929,7 @@ function qrTable(M,a){
   return `<div class="qr-bar"><select id="qrFilter" aria-label="Filter questions">${[["all","All questions"],["ok","Correct"],["bad","Incorrect"],["skip","Not answered"],["flag","Flagged"]].map(([v,l])=>`<option value="${v}" ${f===v?"selected":""}>${l}</option>`).join("")}</select><button class="lnk u" id="qrAll">Review All</button></div>
    <div class="rv-card"><table class="rv-t sh-t qr-t"><colgroup><col style="width:6%"><col style="width:7%"><col><col style="width:13%"><col style="width:9%"><col style="width:11%"></colgroup>
    <thead><tr><th>#</th><th>✓</th><th>Preview</th><th>Time</th><th>Flagged</th><th></th></tr></thead><tbody>
-   ${list.map(k=>{const i=a.order[k],q=M.questions[i],ch=a.answers[i]||[],ok=isRight(q,ch);const pv=q.q.replace(/\s+/g," ");
+   ${list.map(k=>{const i=a.order[k],q=M.questions[i],ch=a.answers[i]||[],ok=isRight(q,ch);const pv=(q.q||q.ref||"").replace(/\s+/g," ");
      return `<tr><td>${k+1}</td><td>${!ch.length?`<span class="mark skip" title="Not answered">${IC.dash}</span>`:ok?`<span class="mark ok" title="Correct">${IC.okc}</span>`:`<span class="mark bad" title="Incorrect">${IC.badc}</span>`}</td><td class="pv-txt">${esc(pv.length>230?pv.slice(0,230)+"…":pv)}</td><td>${a.qtime&&a.qtime[i]!=null?fmtSecs(a.qtime[i]):"–"}</td><td>${a.flags.includes(i)?`<span class="fsm">${IC.flagSm}</span>`:""}</td><td class="act"><button class="lnk rvl" data-rv="${k}">${IC.mag}Review</button></td></tr>`}).join("")||`<tr><td colspan="6" class="note">No questions match this filter.</td></tr>`}
    </tbody></table></div>`;
 }
@@ -1505,7 +1505,7 @@ async function importPackage(file){
     if(x.src&&have.has(x.src)){skipped.push(x.name);continue}
     const id=nextId(),M=newMock(id,x.name||defName());DB.mocks[id]=M;
     M.type=x.type==="gre"?"gre":undefined;M.src=x.src||"";M.source=file.name;M.sections=x.sections||[];M.psg=x.psg||{};
-    M.questions=(x.questions||[]).map(q=>({no:String(q.no),q:q.q||"",o:q.o||[],a:q.a||[],e:q.e||"",d:q.d||"",t:q.t,sec:q.sec||0,g:q.g||"",u:q.u||"",key:q.key||"",n:q.n||0}));
+    M.questions=(x.questions||[]).map(q=>({no:String(q.no),q:q.q||"",o:q.o||[],a:q.a||[],e:q.e||"",d:q.d||"",t:q.t,sec:q.sec||0,g:q.g||"",u:q.u||"",key:q.key||"",n:q.n||0,ref:q.ref||""}));
     M.loadedAt=Date.now();M.sig=qsig(M.questions);M.minutes=isGre(M)?gTotalMin(M):(x.minutes||Math.round(M.questions.length*1.5));
     for(const no in x.images||{})await putImage(imgKey(id,normNo(no)),x.images[no]);
     added.push(M.name);
@@ -1824,7 +1824,7 @@ function greQReview(){
   $("#app").innerHTML=`<div class="pv qrv">
     <div class="pv-head"><div class="pv-title">${esc(mName(QR.m))} – Question Review</div><div class="pv-meta"><span>${IC.count}<span>${pos+1} of ${QR.list.length}</span></span></div></div>
     <div class="pv-tools"><div class="l"><button id="qBack">${IC.left}<span><u>B</u>ack to results</span></button></div><div class="r"><span class="qr-verdict ${!ch.length?"skip":ok?"ok":"bad"}">${!ch.length?"Not answered":ok?"Correct":"Incorrect"}</span></div></div>
-    <div class="pv-body" id="pvBody"><div class="qr-no">${esc(gSecLabel(M,q.sec))} · Question ${k+1} · ${GTYPES[q.t]?GTYPES[q.t].name:""}</div>
+    <div class="pv-body" id="pvBody"><div class="qr-no">${esc(gSecLabel(M,q.sec))} · Question ${k+1} · ${GTYPES[q.t]?GTYPES[q.t].name:""}${q.ref?` <span class="note">(${esc(q.ref)})</span>`:""}</div>
       ${ps&&ps.text?`<details class="xp"><summary>Passage</summary><div class="xp-t" style="white-space:pre-wrap">${esc(ps.text)}</div></details>`:""}${pimg?`<img class="qimg" src="${pimg}" alt="Passage">`:""}
       ${q.q?`<div class="stem">${esc(q.q)}</div>`:""}${src?`<img class="qimg" src="${src}" alt="Question">`:""}${opts}
       <div class="xp"><h3>Explanation</h3><div class="xp-t" style="white-space:pre-wrap">${q.e?esc(q.e):"No explanation was provided for this question."}</div>
