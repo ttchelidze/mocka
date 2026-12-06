@@ -116,6 +116,13 @@ button{cursor:pointer}
 .calc .tr{margin-top:4px;width:100%;height:26px;background:#3d71b5;color:#fff;border:1px solid #2c5893;border-radius:2px;font:bold 14px Arial,sans-serif}
 .calc .tr:disabled{background:#b9b9b9;color:#e9e9e9;border-color:#a3a3a3}
 .eos{display:grid;place-items:center;min-height:420px;font:700 22px Arial,sans-serif;color:#333}
+/* app tabs */
+.nav{display:flex;gap:2px;padding:8px 18px 0;background:#f3e3e7;border-bottom:1px solid #c9b3b9}
+.nav button{background:#e6d2d8;border:1px solid #c9b3b9;border-bottom:0;border-radius:4px 4px 0 0;padding:7px 18px;font-size:14px;color:#333;margin-bottom:-1px}
+.nav button:hover{background:#f6ecef}
+.nav button.on{background:#fff;font-weight:700;border-color:#c9b3b9;position:relative}
+.nav button .cnt{font-weight:400;color:#777;margin-left:4px}
+.hint{background:#eef3fa;border:1px solid #c9d7ec;border-radius:5px;padding:8px 12px;font-size:14px;margin:0 0 12px}
 /* home + forms */
 .home{padding:18px 22px 40px}
 .home h1{font:700 22px Arial,sans-serif;margin:4px 0 12px}
@@ -270,8 +277,13 @@ let inRender=false;
 function render(){
   if(inRender)return; // a blur/change fired while the page was being replaced
   inRender=true;
-  try{if(view!=="test")closeCalc();({home,edit,test,results,errlog})[view]()}finally{inRender=false}
+  try{if(view!=="test")closeCalc();({home,edit,test,results,errlog,history})[view]()}finally{inRender=false}
 }
+function nav(active){
+  const n=new Set(setsList().flatMap(s=>s.attempts.map(a=>a.tid))).size;
+  return `<div class="nav" role="tablist">${[["home","Practice sets",""],["history","Results",n],["errlog","Error log",DB.log.length],["howto","How it works",""]].map(([k,l,c])=>`<button role="tab" data-nav="${k}" class="${active===k?"on":""}" aria-selected="${active===k}">${l}${c!==""?`<span class="cnt">(${c})</span>`:""}</button>`).join("")}</div>`;
+}
+function wireNav(){$$("[data-nav]").forEach(b=>b.onclick=()=>{const k=b.dataset.nav;if(k==="howto")return howTo();view=k;render()})}
 function topBar(btns,title){return `<div class="tb"><div class="logo"><b>MOCKA</b><span>${title||"GRE practice"}</span></div><div class="tbb">${btns||""}</div></div>`}
 const ICON={
   exit:`<svg viewBox="0 0 20 20"><rect x="5" y="2" width="10" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="2" width="6" height="16" fill="currentColor"/><circle cx="9.5" cy="10" r="1" fill="#6a4864"/></svg>`,
@@ -296,13 +308,11 @@ function attSummary(s,a){
 }
 function home(){
   const L=setsList();
-  $("#app").innerHTML=`<div class="frame">${topBar()}
+  $("#app").innerHTML=`<div class="frame">${topBar()}${nav("home")}
   <div class="home">
     ${DB.run?`<div class="banner"><b>Test in progress:</b> ${esc(DB.run.ids.map(id=>DB.sets[id]?.name||"?").join(" → "))}<button class="btn" id="hResume">Resume</button><button class="btn r" id="hDiscard">Discard</button></div>`:""}
     <div class="bar">
       <button class="btn" id="hNew">+ New practice set</button>
-      <button class="btn g" id="hLog">Error log (${DB.log.length})</button>
-      <button class="btn g" id="hHelp">How it works</button>
       <span style="flex:1"></span>
       <button class="btn g" id="hExp">Export backup</button>
       <button class="btn g" id="hImp">Restore backup</button>
@@ -323,8 +333,7 @@ function home(){
     :`<p>No practice sets yet. Click <b>New practice set</b>, choose Verbal, Quant or Writing, and say how many questions you will do from your book.</p>`}
   </div>${foot}</div>`;
   $("#hNew").onclick=()=>newSetDialog();
-  $("#hLog").onclick=()=>{view="errlog";render()};
-  $("#hHelp").onclick=howTo;
+  wireNav();
   $("#hExp").onclick=exportBackup;
   $("#hImp").onclick=()=>$("#fBak").click();
   if($("#hResume"))$("#hResume").onclick=()=>{RUN=DB.run;view="test";startTick();render()};
@@ -732,8 +741,8 @@ document.addEventListener("keydown",e=>{
 /* ================= finishing + results ================= */
 function finishTest(){
   const r=RUN;stopTick();
-  r.secs.forEach(c=>{const s=DB.sets[c.id];if(!s)return;
-    s.attempts.push({tid:r.tid,finished:Date.now(),allowed:c.allowed,used:c.allowed-c.remain,timeUp:!!c.timeUp,ans:c.ans,marks:c.marks,seen:c.seen,qtime:c.qtime.map(Math.round),essay:c.essay,keys:s.kind==="AW"?[]:s.qs.map(q=>q.key||""),qs:s.kind==="AW"?[]:s.qs.map(q=>({t:q.t,n:nOpts(q,s),g:q.g,u:q.u||""})),logged:{}})});
+  r.secs.forEach((c,k)=>{const s=DB.sets[c.id];if(!s)return;
+    s.attempts.push({tid:r.tid,pos:k,finished:Date.now(),allowed:c.allowed,used:c.allowed-c.remain,timeUp:!!c.timeUp,ans:c.ans,marks:c.marks,seen:c.seen,qtime:c.qtime.map(Math.round),essay:c.essay,keys:s.kind==="AW"?[]:s.qs.map(q=>q.key||""),qs:s.kind==="AW"?[]:s.qs.map(q=>({t:q.t,n:nOpts(q,s),g:q.g,u:q.u||""})),logged:{}})});
   DB.run=null;RUN=null;save();openResults(r.tid);
 }
 function gradeAtt(s,a){
@@ -743,14 +752,15 @@ function gradeAtt(s,a){
 function fmtKey(q,kv){if(kv==null)return "";if(q.t==="ne"||q.t==="nf")return kv.map(r=>r.lo===r.hi?String(+r.lo.toPrecision(10)):`${r.lo} to ${r.hi}`).join(" or ");return fmtAns(q,kv)}
 function openResults(tid){resView=tid;view="results";render()}
 function results(){
-  const tid=resView,parts=setsList().map(s=>({s,a:s.attempts.find(a=>a.tid===tid)})).filter(x=>x.a).sort((x,y)=>0);
-  // keep section order of the test
-  if(!parts.length){view="home";return home()}
-  $("#app").innerHTML=`<div class="frame">${topBar(`<button class="tbtn blue" id="rHome">Home${ICON.ret}</button>`,"Results")}<div class="home">
+  const tid=resView,parts=setsList().map(s=>({s,a:s.attempts.find(a=>a.tid===tid)})).filter(x=>x.a).sort((x,y)=>(x.a.pos||0)-(y.a.pos||0));
+  if(!parts.length){view="history";return history()}
+  parts.forEach(({s,a})=>syncAuto(s,a));
+  $("#app").innerHTML=`<div class="frame">${topBar()}${nav("history")}<div class="home">
+    <p style="margin:0 0 6px"><button class="btn g sm" id="rAll">← All results</button></p>
     <h1>Results · ${fmtD(parts[0].a.finished)}</h1>
     ${parts.map(({s,a})=>secResult(s,a)).join("")}
   </div>${foot}</div>`;
-  $("#rHome").onclick=()=>{view="home";render()};
+  wireNav();$("#rAll").onclick=()=>{view="history";render()};
   parts.forEach(({s,a})=>{
     const root=$(`#res-${s.id}`);if(!root)return;
     root.querySelectorAll(".rK").forEach(inp=>inp.onchange=()=>{const i=+inp.dataset.i;a.keys[i]=inp.value.trim();const p=parseKey(a.qs[i],a.keys[i],null);if(p&&p.err){toast(`Question ${i+1}: ${p.err}`)}
@@ -774,15 +784,34 @@ function secResult(s,a){
   return `<div id="res-${s.id}"><h3>${esc(s.name)} <span class="tag ${s.kind}">${s.kind==="V"?"Verbal":"Quant"}</span>${a.timeUp?` <span class="tag">time ran out</span>`:""}</h3>
   <div class="res-tiles"><div><span>Correct</span><b>${g.scored?`${g.right} / ${g.scored}`:"–"}</b></div><div><span>Answered</span><b>${ans} / ${n}</b></div>
     <div><span>Time used</span><b>${ms2(a.used)} / ${ms2(a.allowed)}</b></div><div><span>Avg per question</span><b>${ms2(avg)}</b> <span>target ${ms2(target)}</span></div></div>
-  ${g.scored<n?`<p class="small">Type the answer key from your book in the <b>Key</b> column (or <button class="btn g sm rPaste">paste the whole key</button>). The key is also saved to the set for next time.</p>`:`<p class="small muted">Use <b>Log</b> on a missed question to add it to your error log. <button class="btn g sm rPaste">Edit the whole key</button></p>`}
-  <table class="t"><tr><th>#</th><th>Book</th><th>Type</th><th>Your answer</th><th>Key</th><th></th><th>Time</th><th>Marked</th><th></th></tr>
+  ${g.scored<n?`<p class="small">Type the answer key from your book in the <b>Key</b> column (or <button class="btn g sm rPaste">paste the whole key</button>). The key is also saved to the set for next time.</p>`:`<p class="small muted">Marked questions went into the error log as <b>Forgot how</b>, wrong unmarked ones as <b>Knew it but slipped</b>. Click the button in the last column to add the topic and rule or change it. <button class="btn g sm rPaste">Edit the whole key</button></p>`}
+  <table class="t"><tr><th>#</th><th>Book</th><th>Type</th><th>Your answer</th><th>Key</th><th></th><th>Time</th><th>Marked</th><th>Error log</th></tr>
   ${g.rows.map((r,i)=>{const logged=a.logged&&a.logged[i];return `<tr class="${r.ok===false?"bad":r.ok?"good":""}"><td>${i+1}</td><td class="muted">${(+s.start||1)+i}</td><td class="small">${TYPES[r.q.t].name}</td>
     <td><b>${esc(fmtAns(r.q,a.ans[i]))}</b>${a.seen[i]?"":` <span class="muted small">not reached</span>`}</td>
     <td><input type="text" class="rK" data-i="${i}" value="${esc(a.keys[i]||"")}" placeholder="${keyHint(r.q.t)}" style="width:90px"></td>
     <td>${r.ok==null?"":r.ok?'<span class="ok">✓</span>':'<span class="no">✗</span>'}</td>
     <td class="small ${a.qtime[i]>target*1.5?"no":""}">${a.seen[i]?ms2(a.qtime[i]):"–"}</td><td>${a.marks[i]?"✔":""}</td>
-    <td>${r.ok===false||(r.ok==null&&false)?`<button class="btn ${logged?"g":""} sm rLog" data-i="${i}">${logged?"Logged ✓":"Log"}</button>`:r.ok?`<button class="btn g sm rLog" data-i="${i}" title="Log a lucky guess">Log</button>`:""}</td></tr>`}).join("")}
+    <td style="white-space:nowrap">${logged?`<button class="btn g sm rLog" data-i="${i}" title="Edit the error-log entry">${(DB.log.find(e=>e.id===logged)||{}).what==="forgot"?"Forgot how":"Slipped"} ✎</button>`:`<button class="btn g sm rLog" data-i="${i}">Log</button>`}</td></tr>`}).join("")}
   </table><p class="small muted">Times in red are more than 1.5 × the target pace. <button class="btn r sm rDel" style="margin-left:8px">Delete this result</button></p></div>`;
+}
+function mkEntry(s,a,i,what){const q=a.qs[i],p=parseKey(q,a.keys[i],null);
+  return {id:Date.now()+Math.random(),date:a.finished||Date.now(),set:s.name,setId:s.id,tid:a.tid,q:i+1,book:`${s.ref?s.ref+" ":""}Q${(+s.start||1)+i}`,type:TYPES[q.t].name,kind:s.kind,yours:fmtAns(q,a.ans[i]),key:p&&p.v!=null?((q.t==="ne"||q.t==="nf")?String(a.keys[i]).trim():fmtKey(q,p.v)):"",time:Math.round(a.qtime[i]/1000),topic:"",rule:"",what,auto:true}}
+// Tamar's rule: still Marked at the end of the section = "Forgot how" (even if right);
+// wrong and not marked = "Knew it but slipped". She can change any entry; removed entries are not re-added.
+function syncAuto(s,a){
+  if(s.kind==="AW"||!a.qs)return false;let ch=false;a.logged=a.logged||{};a.noAuto=a.noAuto||{};
+  const g=gradeAtt(s,a);
+  a.qs.forEach((q,i)=>{
+    const ok=g.rows[i].ok,want=a.marks[i]?"forgot":(ok===false&&a.seen[i]?"slipped":null);
+    let e=a.logged[i]!=null?DB.log.find(x=>x.id===a.logged[i]):null;
+    if(a.logged[i]!=null&&!e){delete a.logged[i];ch=true}
+    if(e){const p=parseKey(q,a.keys[i],null),k=p&&p.v!=null?((q.t==="ne"||q.t==="nf")?String(a.keys[i]).trim():fmtKey(q,p.v)):"";if(e.key!==k){e.key=k;ch=true}}
+    if(!e&&want&&!a.noAuto[i]){e=mkEntry(s,a,i,want);DB.log.push(e);a.logged[i]=e.id;ch=true}
+    else if(e&&e.auto&&!e.edited){
+      if(!want){DB.log=DB.log.filter(x=>x!==e);delete a.logged[i];ch=true}
+      else if(e.what!==want){e.what=want;ch=true}}
+  });
+  if(ch)save();return ch;
 }
 function logDialog(s,a,i){
   const q=a.qs[i],p=parseKey(q,a.keys[i],null),prev=a.logged&&a.logged[i]?DB.log.find(e=>e.id===a.logged[i]):null;
@@ -794,11 +823,25 @@ function logDialog(s,a,i){
     <label>Rule to remember</label><textarea id="lgR" style="min-height:70px">${esc(prev?prev.rule:"")}</textarea></div>
     <div class="row">${prev?`<button class="btn r" id="lgDel">Remove from log</button><span style="flex:1"></span>`:""}<button class="btn g" data-close>Cancel</button><button class="btn" id="lgOk">Save</button></div>`);
   $("#lgOk").onclick=()=>{
-    const e=prev||{id:Date.now()+Math.random(),date:Date.now(),set:s.name,setId:s.id,tid:a.tid,q:i+1,book:`${s.ref?s.ref+" ":""}Q${(+s.start||1)+i}`,type:TYPES[q.t].name,kind:s.kind,yours:fmtAns(q,a.ans[i]),key:p&&p.v!=null?fmtKey(q,p.v):"",time:Math.round(a.qtime[i]/1000)};
-    e.topic=$("#lgT").value.trim();e.what=$("#lgW").value;e.rule=$("#lgR").value.trim();
+    const e=prev||{id:Date.now()+Math.random(),date:Date.now(),set:s.name,setId:s.id,tid:a.tid,q:i+1,book:`${s.ref?s.ref+" ":""}Q${(+s.start||1)+i}`,type:TYPES[q.t].name,kind:s.kind,yours:fmtAns(q,a.ans[i]),key:p&&p.v!=null?((q.t==="ne"||q.t==="nf")?String(a.keys[i]).trim():fmtKey(q,p.v)):"",time:Math.round(a.qtime[i]/1000)};
+    e.topic=$("#lgT").value.trim();e.what=$("#lgW").value;e.rule=$("#lgR").value.trim();e.edited=true;
     if(!prev)DB.log.push(e);a.logged=a.logged||{};a.logged[i]=e.id;save();closeModal();render();
   };
-  if($("#lgDel"))$("#lgDel").onclick=()=>{DB.log=DB.log.filter(x=>x!==prev);delete a.logged[i];save();closeModal();render()};
+  if($("#lgDel"))$("#lgDel").onclick=()=>{DB.log=DB.log.filter(x=>x!==prev);delete a.logged[i];a.noAuto=a.noAuto||{};a.noAuto[i]=true;save();closeModal();render()};
+}
+
+/* ================= results list ================= */
+function history(){
+  const tests={};setsList().forEach(s=>s.attempts.forEach(a=>{(tests[a.tid]=tests[a.tid]||[]).push({s,a})}));
+  const L=Object.entries(tests).map(([tid,p])=>({tid:+tid,p:p.sort((x,y)=>(x.a.pos||0)-(y.a.pos||0))})).sort((x,y)=>y.tid-x.tid);
+  $("#app").innerHTML=`<div class="frame">${topBar()}${nav("history")}<div class="home">
+    ${L.length?`<table class="t"><tr><th>Date</th><th>Sections</th><th>Result</th><th></th></tr>${L.map(({tid,p})=>`<tr><td class="small" style="white-space:nowrap">${fmtD(p[0].a.finished)}</td>
+      <td>${p.map(({s})=>`${esc(s.name)} <span class="tag ${s.kind}">${s.kind==="AW"?"Writing":s.kind==="V"?"Verbal":"Quant"}</span>`).join("<br>")}</td>
+      <td class="small">${p.map(({s,a})=>attSummary(s,a)).join("<br>")}</td>
+      <td><button class="btn sm hOpen" data-t="${tid}">Open</button></td></tr>`).join("")}</table>`
+    :`<p class="muted">No results yet. Run a practice set from <b>Practice sets</b>.</p>`}
+  </div>${foot}</div>`;
+  wireNav();$$(".hOpen").forEach(b=>b.onclick=()=>openResults(+b.dataset.t));
 }
 
 /* ================= error log ================= */
@@ -807,21 +850,22 @@ function errlog(){
   const f=UI.logF||"all",L=DB.log.filter(e=>f==="all"||e.kind===f||e.what===f).slice().sort((a,b)=>b.date-a.date);
   const cnt=k=>DB.log.filter(e=>e.what===k).length;
   const byTopic={};DB.log.forEach(e=>{const t=e.topic||"(no topic)";byTopic[t]=(byTopic[t]||0)+1});
-  $("#app").innerHTML=`<div class="frame">${topBar(`<button class="tbtn blue" id="lHome">Home${ICON.ret}</button>`,"Error log")}<div class="home">
-    <div class="bar"><select id="lF">${[["all","All"],["Q","Quant"],["V","Verbal"],["forgot","Forgot how"],["slipped","Knew it but slipped"]].map(([k,l])=>`<option value="${k}" ${f===k?"selected":""}>${l}</option>`).join("")}</select>
-      <button class="btn g" id="lAdd">+ Add entry</button><span style="flex:1"></span><button class="btn g" id="lCsv" ${DB.log.length?"":"disabled"}>Export to Excel (CSV)</button><button class="btn g" id="lCopy" ${DB.log.length?"":"disabled"}>Copy as text</button></div>
+  $("#app").innerHTML=`<div class="frame">${topBar()}${nav("errlog")}<div class="home">
+    <div class="hint">Your list of mistakes to review. It fills itself from your results: a question still <b>Marked</b> at the end of a section goes in as <b>Forgot how</b> (even if you got it right), and a wrong answer you didn’t mark goes in as <b>Knew it but slipped</b> once you enter the key. Click <b>Edit</b> to add the topic and the rule to remember, or to change the category. Use <b>Add entry by hand</b> only for mistakes made outside the simulator.</div>
+    <div class="bar"><span class="small">Show</span><select id="lF">${[["all","All"],["Q","Quant"],["V","Verbal"],["forgot","Forgot how"],["slipped","Knew it but slipped"]].map(([k,l])=>`<option value="${k}" ${f===k?"selected":""}>${l}</option>`).join("")}</select>
+      <button class="btn g" id="lAdd">+ Add entry by hand</button><span style="flex:1"></span><button class="btn g" id="lCsv" ${DB.log.length?"":"disabled"}>Export to Excel (CSV)</button><button class="btn g" id="lCopy" ${DB.log.length?"":"disabled"}>Copy as text</button></div>
     <div class="res-tiles"><div><span>Entries</span><b>${DB.log.length}</b></div><div><span>Forgot how</span><b>${cnt("forgot")}</b></div><div><span>Knew it but slipped</span><b>${cnt("slipped")}</b></div>
       <div style="flex:1"><span>Most frequent topics</span>${Object.entries(byTopic).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([t,n])=>`${esc(t)} <b>${n}</b>`).join(" · ")||"–"}</div></div>
     ${L.length?`<table class="t"><tr><th>Date</th><th>Source</th><th>Type</th><th>Topic</th><th>What went wrong</th><th>Rule to remember</th><th>You / key</th><th></th></tr>
       ${L.map(e=>`<tr><td class="small">${fmtD(e.date)}</td><td class="small">${esc(e.book||e.set)}</td><td class="small">${esc(e.type||"")}</td><td>${esc(e.topic)}</td><td>${WHAT[e.what]||""}</td><td>${esc(e.rule)}</td><td class="small">${esc(e.yours||"")} / ${esc(e.key||"")}</td>
         <td style="white-space:nowrap"><button class="btn g sm lEd" data-id="${e.id}">Edit</button><button class="btn r sm lDel" data-id="${e.id}">×</button></td></tr>`).join("")}</table>`
-      :`<p class="muted">No entries${f!=="all"?" for this filter":""}. Log missed questions from a result, or add one by hand.</p>`}
+      :`<p class="muted">No entries${f!=="all"?" for this filter":""} yet.</p>`}
   </div>${foot}</div>`;
-  $("#lHome").onclick=()=>{view="home";render()};
+  wireNav();
   $("#lF").onchange=()=>{UI.logF=$("#lF").value;render()};
   $("#lAdd").onclick=()=>manualLog(null);
   $$(".lEd").forEach(b=>b.onclick=()=>manualLog(DB.log.find(e=>String(e.id)===b.dataset.id)));
-  $$(".lDel").forEach(b=>b.onclick=()=>confirmBox("Delete this entry?","","Delete",()=>{const e=DB.log.find(x=>String(x.id)===b.dataset.id);DB.log=DB.log.filter(x=>x!==e);Object.values(DB.sets).forEach(s=>s.attempts.forEach(a=>{for(const k in a.logged||{})if(a.logged[k]===e.id)delete a.logged[k]}));save();render()}));
+  $$(".lDel").forEach(b=>b.onclick=()=>confirmBox("Delete this entry?","","Delete",()=>{const e=DB.log.find(x=>String(x.id)===b.dataset.id);DB.log=DB.log.filter(x=>x!==e);Object.values(DB.sets).forEach(s=>s.attempts.forEach(a=>{for(const k in a.logged||{})if(a.logged[k]===e.id){delete a.logged[k];a.noAuto=a.noAuto||{};a.noAuto[k]=true}}));save();render()}));
   $("#lCsv").onclick=()=>{const head=["Date","Source","Section","Question type","Topic","What went wrong","Rule to remember","Your answer","Key","Seconds"];
     const rows=DB.log.slice().sort((a,b)=>a.date-b.date).map(e=>[new Date(e.date).toISOString().slice(0,10),e.book||e.set,e.kind==="V"?"Verbal":e.kind==="Q"?"Quant":"",e.type,e.topic,WHAT[e.what]||"",e.rule,e.yours,e.key,e.time??""]);
     const csv="﻿"+[head,...rows].map(r=>r.map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
@@ -837,7 +881,7 @@ function manualLog(e){
     <label>What went wrong</label><select id="mW"><option value="forgot">Forgot how</option><option value="slipped" ${e&&e.what==="slipped"?"selected":""}>Knew it but slipped</option></select>
     <label>Rule to remember</label><textarea id="mR" style="min-height:70px">${esc(e?e.rule:"")}</textarea></div>
     <div class="row"><button class="btn g" data-close>Cancel</button><button class="btn" id="mOk">Save</button></div>`);
-  $("#mOk").onclick=()=>{const x=e||{id:Date.now()+Math.random(),date:Date.now(),type:"",yours:"",key:""};x.book=$("#mS").value.trim();x.set=x.set||x.book;x.kind=$("#mK").value;x.topic=$("#mT").value.trim();x.what=$("#mW").value;x.rule=$("#mR").value.trim();if(!e)DB.log.push(x);save();closeModal();render()};
+  $("#mOk").onclick=()=>{const x=e||{id:Date.now()+Math.random(),date:Date.now(),type:"",yours:"",key:""};x.book=$("#mS").value.trim();x.set=x.set||x.book;x.kind=$("#mK").value;x.topic=$("#mT").value.trim();x.what=$("#mW").value;x.rule=$("#mR").value.trim();x.edited=true;if(!e)DB.log.push(x);save();closeModal();render()};
 }
 
 /* ================= backup + help ================= */
