@@ -863,7 +863,7 @@ function dash(){
     const rows=[];ids.forEach(m=>{const M=DB.mocks[m];M.attempts.forEach((a,i)=>rows.push({m,M,a,i}))});rows.sort((x,y)=>y.a.finished-x.a.finished);
     body+=`<h2 class="sh-h2">Previous Score Reports</h2>${rows.length?`<div class="rv-card"><table class="rv-t sh-t"><colgroup><col style="width:28%"><col style="width:14%"><col style="width:13%"><col style="width:13%"><col style="width:16%"><col></colgroup>
       <thead><tr><th>Practice Exam Name</th><th>Questions Taken</th><th>% Correct</th><th>Time Spent</th><th>Attempt Date</th><th>Exam State</th></tr></thead><tbody>
-      ${rows.map(({m,M,a,i})=>{const ans=a.order.filter(k=>(a.answers[k]||[]).length).length;return `<tr class="click" data-m="${m}" data-i="${i}"><td><button class="lnk u">${esc(mName(m))}</button></td><td>${ans} of ${a.total}</td><td>${scoreOf(a)}% (${a.score} / ${a.total})</td><td>${fmtHMS(a.usedMs)}</td><td>${fmtD(a.finished)}</td><td>${a.mode==="exam"?"Exam mode":"Practice mode"} · ${a.kind==="wrong"?"Missed only":"Full"}${isCur(M,a)?"":` <span class="note">(previous question set)</span>`}</td></tr>`}).join("")}
+      ${rows.map(({m,M,a,i})=>{const ans=a.order.filter(k=>(a.answers[k]||[]).length).length;return `<tr class="click" data-m="${m}" data-i="${i}"><td><button class="lnk u">${esc(mName(m))}</button></td><td>${ans} of ${a.total}</td><td>${scoreOf(a)}% (${a.score} / ${a.total})</td><td>${fmtHMS(a.usedMs)}</td><td>${fmtD(a.finished)}</td><td>${a.mode==="exam"?"Exam mode":"Practice mode"} · ${a.kind==="wrong"?"Missed only":a.gre&&a.gre.secOnly?"Some sections":"Full"}${isCur(M,a)?"":` <span class="note">(previous question set)</span>`}</td></tr>`}).join("")}
       </tbody></table></div>`:`<div class="rv-card empty"><p>No attempts yet.</p></div>`}`;
   }
   shell(body);
@@ -889,7 +889,7 @@ function mock(){
     const st=attStats([{M,a}]);
     const ans=a.order.filter(i=>(a.answers[i]||[]).length).length;
     body+=`<div class="res-head"><h2 class="sh-h2">Results</h2>
-      <label class="attsel">Attempt <select id="attSel">${M.attempts.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<option value="${i}" ${i===ai?"selected":""}>${fmtD(x.finished)} · ${x.mode==="exam"?"Exam":"Practice"} mode · ${x.kind==="wrong"?"Missed only":"Full"} · ${scoreOf(x)}%${isCur(M,x)?"":" · previous question set"}</option>`).join("")}</select></label></div>
+      <label class="attsel">Attempt <select id="attSel">${M.attempts.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<option value="${i}" ${i===ai?"selected":""}>${fmtD(x.finished)} · ${x.mode==="exam"?"Exam":"Practice"} mode · ${x.kind==="wrong"?"Missed only":x.gre&&x.gre.secOnly?"Some sections":"Full"} · ${scoreOf(x)}%${isCur(M,x)?"":" · previous question set"}</option>`).join("")}</select></label></div>
       <p class="sh-sub">The results show the statistics of questions answered in this attempt.${a.timeUp?" Time ran out and the exam was submitted automatically.":""}${brkLine(a)}</p>
       ${!isCur(M,a)||a.qcount!==n?`<p class="sh-warn">The questions of this practice exam were replaced after this attempt, so the review may not match what you saw.</p>`:""}
       <div class="tiles">${tile("Correct",scoreOf(a)+"%")}${tile("Questions Taken",`${ans} of ${a.total}`)}${tile("Avg. Answer Time",fmtHMS(st.avg))}${tile("Avg. Correct Answer Time",fmtHMS(st.avgOk))}${tile("Avg. Incorrect Answer Time",fmtHMS(st.avgBad))}</div>${isGre(M)?greResultExtra(M,a):""}`;
@@ -1522,16 +1522,17 @@ function greStartDialog(m){
     <p>${esc(greSecSummary(M))}. Each section has its own timer, and you can’t go back to a section once you leave it. The timer starts when you click Continue on the first section.</p>
     <p class="lbl">Questions</p>
     <label class="opt-l"><input type="radio" name="kind" value="full" checked> ${M.sections.length>1?"Full test, all sections":"All questions"} (${gTotalMin(M)} min)</label>
-    ${M.sections.length>1?`<label class="opt-l"><input type="radio" name="kind" value="sec"> One section: <select id="gSec">${M.sections.map((s,i)=>`<option value="${i}">${gSecLabel(M,i)} (${s.kind==="AW"?"essay":M.questions.filter(q=>q.sec===i).length+" Q"}, ${s.min} min)</option>`).join("")}</select></label>`:""}
+    ${M.sections.length>1?`<label class="opt-l"><input type="radio" name="kind" value="sec"> Only these sections, in this order:</label><div id="gSecs" style="margin:2px 0 6px 28px">${M.sections.map((s,i)=>`<label class="opt-l" style="display:block"><input type="checkbox" class="gSecC" value="${i}"> ${gSecLabel(M,i)} (${s.kind==="AW"?"essay":M.questions.filter(q=>q.sec===i).length+" Q"}, ${s.min} min)</label>`).join("")}</div>`:""}
     ${ca.length?`<label class="opt-l ${wrongIdx.length?"":"dis"}"><input type="radio" name="kind" value="wrong" ${wrongIdx.length?"":"disabled"}> Only the ${wrongIdx.length} I got wrong or skipped last time</label>`:""}
     <p class="lbl">Mode</p>
     <label class="opt-l"><input type="radio" name="mode" value="exam" checked> Exam mode – like the real test, no pause</label>
     <label class="opt-l"><input type="radio" name="mode" value="practice"> Practice mode – pause, comment, highlight and strikethrough</label>
     <div class="row end"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="go">Start</button></div>`);
-  if($("#gSec"))$("#gSec").onfocus=()=>{document.querySelector('input[name="kind"][value="sec"]').checked=true};
+  document.querySelectorAll(".gSecC").forEach(c=>c.onchange=()=>{const any=[...document.querySelectorAll(".gSecC")].some(x=>x.checked);document.querySelector(`input[name="kind"][value="${any?"sec":"full"}"]`).checked=true});
   $("#go").onclick=()=>{
     const kind=(document.querySelector('input[name="kind"]:checked')||{value:"full"}).value,mode=(document.querySelector('input[name="mode"]:checked')||{value:"exam"}).value;
-    const want=kind==="sec"?[+$("#gSec").value]:M.sections.map((_,i)=>i);
+    const want=kind==="sec"?[...document.querySelectorAll(".gSecC:checked")].map(x=>+x.value):M.sections.map((_,i)=>i);
+    if(!want.length)return toast("Tick at least one section.");
     const order=[],secs=[];
     want.forEach(si=>{const s=M.sections[si];
       let qs=M.questions.map((q,i)=>i).filter(i=>M.questions[i].sec===si);
