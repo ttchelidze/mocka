@@ -341,11 +341,118 @@ tr.click{cursor:pointer} tr.click:hover{background:#f6f9fc}
 
 .hide{display:none!important}
 kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:.8rem}
+/* ---------- GRE exam type (only used by .gre screens) ---------- */
+.xsw{display:flex;margin:10px 10px 4px;border:1px solid #c8ccd2;border-radius:6px;overflow:hidden}
+.xsw button{flex:1;background:#fff;border:0;padding:6px 4px;font-size:13px;color:#333;cursor:pointer}
+.xsw button+button{border-left:1px solid #c8ccd2}
+.xsw button.on{background:#2f5d97;color:#fff;font-weight:700}
+.gre{position:fixed;inset:0;background:#b4b4b4;overflow:auto;color:#222;font:15px/1.4 Arial,Helvetica,sans-serif;z-index:5}
+.gre *{box-sizing:border-box}
+.gre button,.gre input,.gre textarea{font:inherit;color:inherit}
+.gre button{cursor:pointer}
+.gre .gframe{max-width:1280px;margin:0 auto;min-height:100%;background:#fff;display:flex;flex-direction:column}
+.gre .gtb{background:#3d3839;color:#fff;display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 8px 0 18px;border-bottom:2px solid #b03a6e;gap:10px}
+.gre .glogo{display:flex;align-items:baseline;gap:10px;font-weight:700;min-width:0}
+.gre .glogo b{font-size:22px;letter-spacing:.02em}
+.gre .glogo span{font-size:15px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gre .gtbb{display:flex;gap:4px;align-items:stretch;flex-wrap:wrap;justify-content:flex-end;padding:4px 0}
+.gre .tbtn{background:#474344;border:1px solid #6e696a;border-radius:3px;color:#fff;min-width:60px;padding:3px 10px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:17px;height:46px}
+.gre .tbtn svg{width:18px;height:18px;margin-top:2px}
+.gre .tbtn:hover:not(:disabled){border-color:#cfcaca}
+.gre .tbtn:disabled{color:#8f8a8b;cursor:default;background:#423e3f;border-color:#555}
+.gre .tbtn.exit{background:#6a4864;border-color:#8c6a86}
+.gre .tbtn.blue{background:#2f5d97;border-color:#7096c8}
+.gre .tbtn.blue:disabled{background:#423e3f;color:#8f8a8b;border-color:#555}
+.gre .tbtn.on{border:2px solid #fff}
+.gre .gsb{background:#f3e3e7;display:flex;justify-content:space-between;align-items:center;min-height:26px;padding:2px 14px;font-size:14px;border-bottom:1px solid #d9c3c9}
+.gre .gsb .tm{font-weight:700;font-size:15px;margin-right:10px}
+.gre .gsb .ht{background:none;border:0;padding:0;font-size:14px}
+.gre .gmain{flex:1;display:flex;flex-direction:column;min-height:0}
+.gre .gpg{max-width:830px;margin:0 auto;padding:26px 24px 40px;width:100%}
+.gre .gpg h2{font:700 24px/1.2 "Arial Black",Arial,sans-serif;color:#333;border-bottom:1px solid #bbb;padding-bottom:4px;margin:6px 0 18px;letter-spacing:.01em}
+.gre .gpg p{margin:12px 0}
+.gre .gcnt{font-size:16px;margin:0 0 16px}
+.gre .gh3{font:700 17px Arial,sans-serif;margin:20px 0 8px}
+.gre table.gt{border-collapse:collapse;width:100%}
+.gre table.gt td{border-bottom:1px solid #ddd;padding:8px;vertical-align:top}
+.gre .gwrap{flex:1;display:flex;border:1px solid #8a8a8a;margin:3px;min-height:520px}
+.gre .gpane{flex:1;position:relative;overflow:auto;padding:0 0 70px}
+.gre .gpane.l{border-right:3px double #8a8a8a}
+.gre .gpbar{background:#020282;color:#fff;font-size:12.5px;padding:1px 5px;margin:0 0 14px}
+.gre .gptext{font:17px/1.32 "Times New Roman",Times,serif;padding:6px 20px 10px;white-space:pre-wrap}
+.gre .gptext .snt{cursor:pointer}
+.gre .gptext .snt.sel{background:#000;color:#fff}
+.gre .gptext .snt:hover{text-decoration:underline}
+.gre .gq{padding:12px 14px 10px;font:17px/1.35 "Times New Roman",Times,serif}
+.gre .gq.solo{max-width:760px;margin:0 auto;padding-top:40px}
+.gre .gstem{white-space:pre-wrap;margin:0 0 10px}
+.gre .gdir{background:#d4d4d4;font:15px/1.4 Verdana,Arial,sans-serif;padding:8px 18px;margin:8px auto 10px;color:#222;max-width:760px;width:calc(100% - 40px)}
+.gre .gqimg{display:block;max-width:min(100%,760px);height:auto;margin:4px 0 14px}
+.gre .gpill{position:absolute;left:0;right:0;bottom:12px;text-align:center}
+.gre .gpill span{background:#d4d4d4;padding:6px 16px;font:14px/1.4 Verdana,Arial,sans-serif;display:inline-block;max-width:calc(100% - 40px);text-align:left}
+.gre .gnote{font:14px Arial,sans-serif;color:#444}
+.gre .gopts{margin:8px 0 0}
+.gre .gopt{display:flex;align-items:flex-start;gap:12px;padding:6px 4px;cursor:pointer;margin:2px 0;border-radius:2px;min-height:32px}
+.gre .gopt:hover .glab{text-decoration:underline}
+.gre .glab{font:17px/1.35 "Times New Roman",Times,serif}
+.gre .gov{width:24px;height:15px;border:1.5px solid #222;border-radius:50%;flex:none;margin-top:3px;background:#fff}
+.gre .gopt.sel .gov{background:#000}
+.gre .gbx{width:17px;height:17px;border:1.5px solid #222;flex:none;margin-top:2px;position:relative;background:#fff}
+.gre .gopt.sel .gbx::before,.gre .gopt.sel .gbx::after{content:"";position:absolute;left:-1px;top:6px;width:16px;height:1.6px;background:#222;transform:rotate(45deg)}
+.gre .gopt.sel .gbx::after{transform:rotate(-45deg)}
+.gre .gtc{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap;justify-content:center}
+.gre .gtccol{min-width:150px}
+.gre .gtccol .h{text-align:center;font:15px "Times New Roman",serif;margin-bottom:12px}
+.gre .gtccol table{border-collapse:collapse;width:100%}
+.gre .gtccol td{border:1px solid #666;padding:3px 18px;text-align:center;cursor:pointer;font:16px "Times New Roman",serif;background:#fff;min-width:170px}
+.gre .gtccol td:hover{background:#eee}
+.gre .gtccol td.sel{background:#000;color:#fff}
+.gre .gne{display:flex;align-items:center;justify-content:center;gap:4px;margin:16px 0}
+.gre .gne input{width:150px;height:26px;border:1.5px solid #333;padding:2px 6px;font:bold 15px Arial,sans-serif;text-align:right;background:#fff}
+.gre .gne input:focus,.gre .gnf input:focus{outline:2px solid #2a5bb8;outline-offset:1px}
+.gre .unit{font:15px "Times New Roman",serif}
+.gre .gnf{display:flex;flex-direction:column;align-items:center;gap:4px;margin:16px auto;width:max-content}
+.gre .gnf input{width:46px;height:24px;border:1.5px solid #333;padding:1px 4px;font:bold 14px Arial,sans-serif;text-align:center;background:#fff}
+.gre .gnf hr{width:56px;border:0;border-top:2px solid #333;margin:0}
+.gre .gessay{display:flex;flex:1;border:1px solid #8a8a8a;margin:3px;min-height:520px}
+.gre .gessay .l{width:40%;border-right:2px solid #8a8a8a;font:17px/1.35 "Times New Roman",serif;overflow:auto}
+.gre .gessay .l .prompt{border:1px solid #333;margin:2px;padding:8px 10px;white-space:pre-wrap}
+.gre .gessay .l .instr{padding:8px 10px;white-space:pre-wrap}
+.gre .gessay .r{flex:1;display:flex;flex-direction:column;background:#d0d0d0}
+.gre .etools{display:flex;gap:4px;padding:4px}
+.gre .etools button{background:#fff;border:1px solid #888;border-radius:2px;font:bold 13px Arial,sans-serif;padding:2px 6px}
+.gre .gessay textarea{flex:1;margin:0 4px 4px;border:1px solid #6b8fd0;resize:none;padding:8px;font:16px/1.4 Arial,sans-serif;background:#fff;min-height:400px}
+.gre .grvw{display:flex;gap:50px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.gre .grvw h4{text-align:center;font:700 18px Arial,sans-serif;margin:0 0 8px}
+.gre .grvt{border-collapse:collapse;border:2px solid #222;min-width:430px}
+.gre .grvt th{background:#fdeedd;border:1px solid #444;padding:3px 10px;font:700 16px Arial,sans-serif;cursor:pointer}
+.gre .grvt td{border:1px solid #444;text-align:center;padding:1px 8px;font-size:14.5px;background:#fff;cursor:pointer}
+.gre .grvt tr.nenc td{background:#8c8c8c;color:#111;cursor:default}
+.gre .grvt tr.cur td{background:#cfe3f3}
+.gre .geos{display:grid;place-items:center;min-height:420px;font:700 22px Arial,sans-serif;color:#333}
+.gre .gtabs{display:flex;gap:4px;margin:10px 0 0 10px}
+.gre .gtabs button{background:#666;color:#fff;border:1px solid #555;border-radius:3px 3px 0 0;padding:3px 10px;font-size:14px}
+.gre .gtabs button.on{background:#fff;color:#222;border-bottom-color:#fff}
+.gre .st{text-decoration:line-through}
+.gcalc{position:fixed;top:150px;right:40px;width:160px;background:#dcdcdc;border:1px solid #6f8db8;box-shadow:0 1px 6px rgba(0,0,0,.35);z-index:40;user-select:none;font-family:Arial,sans-serif;padding:0 4px 4px}
+.gcalc .ch{display:flex;justify-content:flex-end;align-items:center;height:22px;cursor:move}
+.gcalc .ch button{background:#fff;border:1px solid #555;width:16px;height:16px;padding:0;font:bold 12px/12px Arial;color:#333}
+.gcalc .cd{background:#fff;border:1px solid #bbb;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;font:bold 16px Arial,sans-serif;margin-bottom:4px}
+.gcalc .cd i{font:11px Arial;font-style:normal;color:#444;width:12px}
+.gcalc .ck{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.gcalc .ck button{height:27px;border:1px solid #9a9a9a;border-radius:2px;font-size:15px;padding:0;background:#f4f4f4;color:#222}
+.gcalc .ck button.mem{background:#243f66;color:#fff;border-color:#1b2f4d;font-size:13px}
+.gcalc .ck button.blu{background:#3d71b5;color:#fff;border-color:#2c5893}
+.gcalc .ck button.blu:disabled{background:#8ea9cc;color:#dfe7f3}
+.gcalc .ck button.org{background:#cc5a13;color:#fff;border-color:#a44610}
+.gcalc .tr{margin-top:4px;width:100%;height:26px;background:#3d71b5;color:#fff;border:1px solid #2c5893;border-radius:2px;font:bold 14px Arial,sans-serif}
+.gcalc .tr:disabled{background:#b9b9b9;color:#e9e9e9;border-color:#a3a3a3}
+.qrv img.qimg{display:block;max-width:100%;height:auto;margin:6px 0 12px}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<input type="file" id="file" accept=".xlsx,.xls,.csv" class="hide">
+<input type="file" id="file" accept=".xlsx,.xls,.csv,.json" class="hide">
 <input type="file" id="imgfile" accept="image/*" multiple class="hide">
 <input type="file" id="bfile" accept=".json,application/json" class="hide">
 <script>/*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
@@ -426,6 +533,7 @@ function toast(msg){let t=$("#toast");if(!t){t=document.createElement("div");t.i
 /* ---------- import questions ---------- */
 function norm(h){return String(h).toLowerCase().replace(/[^a-z0-9]/g,"")}
 function parseRows(rows,forceMock){
+  if(isGreRows(rows))return parseGreRows(rows,forceMock);
   const out={},names={},problems=[];
   rows.forEach((r,ri)=>{
     const g={};for(const k in r) g[norm(k)]=r[k];
@@ -458,17 +566,20 @@ function applyQuestions(m,qs,source,name){
   if(name) M.name=name;
   if(M.sig!==sig){M.loadedAt=Date.now();M.sig=sig;M.minutes=Math.max(1,Math.round(qs.length*1.5))}
   M.questions=qs;M.source=source;M.progress=null;
+  if(qs.greSecs)greApply(M,qs);else if(M.type==="gre"){delete M.type;delete M.sections;delete M.psg}
 }
 function readFile(file,forceMock){
+  if(/\.json$/i.test(file.name))return importPackage(file);
   const fr=new FileReader();
   fr.onload=()=>{
     try{
       const wb=XLSX.read(new Uint8Array(fr.result),{type:"array"});
       const sh=wb.SheetNames.find(n=>norm(n)==="questions")||wb.SheetNames[0];
       const rows=XLSX.utils.sheet_to_json(wb.Sheets[sh],{defval:""});
-      const {out,names,problems}=parseRows(rows,forceMock);
+      const res=parseRows(rows,forceMock),{out,names,problems}=res;
       const found=Object.keys(out).map(Number).filter(m=>out[m].length).sort((a,b)=>a-b);
       if(!found.length){showModal(`<h3>No questions found</h3><p>The file needs a header row with at least Question, A, B and Correct. Use the template to be safe.</p>${problems.length?`<p class="note">${problems.slice(0,8).map(esc).join("<br>")}</p>`:""}<div class="row end"><button class="btn" data-close>OK</button></div>`);return}
+      if(res.gre)return greBulkDialog(res,found,file);
       const taken=new Set(mockIds().map(mName)),plan=[],ids=freeIds(found.length);let nid=0;
       found.forEach(m=>{const id=ids[nid++];let nm=names[m]||defName(taken),k=2;if(names[m]&&taken.has(nm)){while(taken.has(`${nm} (${k})`))k++;nm=`${nm} (${k})`}taken.add(nm);plan.push({m,id,nm})});
       const apply=()=>{
@@ -544,7 +655,7 @@ function examDialog(m){
     const set=ed.get();if(set.error)return ed.err(set.error);
     if(!isNew&&!st.qs&&!st.imgs.length&&!ed.touchedT()&&!ed.touchedB()){toast("Choose a questions file or images, or change the exam settings.");return}
     $("#dOk").disabled=true;
-    if(isNew){DB.mocks[id]=newMock(id,$("#nmIn").value.trim()||st.name||defName())}
+    if(isNew){DB.mocks[id]=newMock(id,$("#nmIn").value.trim()||st.name||defName());if(xtype==="gre"&&!(st.qs&&!st.qs.greSecs)){DB.mocks[id].type="gre";DB.mocks[id].sections=[];DB.mocks[id].psg={}}}
     if(st.qs) applyQuestions(id,st.qs,st.file,null);
     if(ed.touchedT())DB.mocks[id].minutes=set.minutes;
     if(ed.touchedB())DB.mocks[id].breaks=set.breaks;
@@ -578,14 +689,14 @@ async function importImages(files){
 
 /* ---------- backup ---------- */
 function exportBackup(){
-  const data=JSON.stringify({version:2,mocks:DB.mocks,images:IMGC});
+  const data=JSON.stringify(Object.assign({version:2,mocks:DB.mocks,images:IMGC},DB.log&&DB.log.length?{log:DB.log}:{}));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
   a.download=`mocka-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 $("#bfile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;f.text().then(t=>{
   let d;try{d=JSON.parse(t);if(!d.mocks)throw 0}catch(_){toast("That file isn’t a Practice Exams backup.");return}
   showModal(`<h3>Restore backup?</h3><p>This replaces all practice exams, attempts${d.images?" and images":""} currently in the app with the backup’s contents.</p><div class="row end"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="rOk">Restore</button></div>`);
-  $("#rOk").onclick=async()=>{DB={mocks:d.mocks};fixDB();save();
+  $("#rOk").onclick=async()=>{DB={mocks:d.mocks};if(Array.isArray(d.log))DB.log=d.log;fixDB();save();
     if(d.images){for(const k of Object.keys(IMGC))await delImage(k);for(const k in d.images)await putImage(k,d.images[k])}
     closeModal();view="dash";render();toast("Backup restored")};
 })};
@@ -607,12 +718,12 @@ if(/^https?:$/.test(location.protocol)){
   window.addEventListener("appinstalled",()=>{installEvt=null;if(view!=="exam")render();toast("MOCKA is installed. Open it from your Start menu or desktop.")});
 }
 function installApp(){if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;if(view!=="exam")render()})}
-function render(){({dash,mock,exam,qreview})[view]();}
+function render(){if(view==="exam"&&S&&S.p&&S.p.gre)return greExam();if(view==="qreview"&&QR&&isGre(DB.mocks[QR.m]))return greQReview();({dash,mock,exam,qreview})[view]();}
 const isCur=(M,a)=>!M.loadedAt||a.finished>=M.loadedAt;
 const curAtt=M=>M.attempts.filter(a=>isCur(M,a));
 const qsig=qs=>{let h=0;const t=JSON.stringify(qs.map(q=>[q.q,q.o,q.a]));for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return String(h)};
 function scoreOf(a){return a.total?Math.round(a.score/a.total*100):0}
-function isRight(q,ans){ans=ans||[];return ans.length===q.a.length&&ans.every(k=>q.a.includes(k))}
+function isRight(q,ans){if(q.t==="ne"||q.t==="nf")return gNumRight(q,ans);ans=ans||[];return ans.length===q.a.length&&ans.every(k=>q.a.includes(k))}
 const repAtt=M=>{const c=curAtt(M);return c.filter(a=>a.kind!=="wrong").pop()||c[c.length-1]||null};
 function attStats(list){ // list of {M,a}
   let score=0,total=0,ans=0;const all=[],ok=[],bad=[];
@@ -622,11 +733,11 @@ function attStats(list){ // list of {M,a}
 }
 const tile=(lab,val)=>`<div class="tile"><span>${lab}</span><b>${val}</b></div>`;
 function statusPill(M){if(M.progress)return `<span class="pill ip">In progress</span>`;if(!M.questions.length)return `<span class="pill ns">No questions</span>`;return curAtt(M).length?`<span class="pill ok">Complete</span>`:`<span class="pill ns">Not started</span>`}
-function openMock(m){cur=m;view="mock";UI.mockTab="qr";UI.filter="all";const M=DB.mocks[m];UI.sel[m]=M&&M.attempts.length?M.attempts.length-1:null;render()}
+function openMock(m){if(DB.mocks[m]){const t=isGre(DB.mocks[m])?"gre":"pmi";if(t!==xtype){xtype=t;try{localStorage.setItem("mocka-type",t)}catch(e){}}}cur=m;view="mock";UI.mockTab="qr";UI.filter="all";const M=DB.mocks[m];UI.sel[m]=M&&M.attempts.length?M.attempts.length-1:null;render()}
 
 /* ---------- shell (exam-style frame) ---------- */
 function shell(body){
-  const ids=mockIds();
+  const ids=typeIds();
   $("#app").innerHTML=`<div class="pv sh">
     <div class="pv-head"><div class="pv-title ttl-logo"><span class="wm" role="img" aria-label="MOCKA">${WM_W}</span><span class="ttl-sub">Practice Exams</span></div><div class="pv-meta"></div></div>
     <div class="pv-tools"><div class="l">
@@ -637,6 +748,7 @@ function shell(body){
       <div class="r">${installEvt?`<button id="tInst">${IC.down}<span>Install app</span></button>`:""}<button id="tExp">${IC.down}<span><u>E</u>xport backup</span></button><button id="tRes">${IC.up}<span><u>R</u>estore backup</span></button></div></div>
     <div class="sh-main">
       <nav class="sh-side" aria-label="Practice exams">
+        <div class="xsw" data-gre-ui role="group" aria-label="Exam type"><button data-x="pmi" class="${xtype!=="gre"?"on":""}">PMP / PMI-ACP</button><button data-x="gre" class="${xtype==="gre"?"on":""}">GRE</button></div>
         <button class="sh-item ${view==="dash"?"on":""}" id="sAll">${IC.grid}<span>All practice exams</span></button>
         <div class="sh-sec">Practice exams</div>
         ${ids.map(m=>{const M=DB.mocks[m],r=repAtt(M),on=view!=="dash"&&cur===m;return `<div class="sh-row ${on?"on":""}"><button class="sh-item mk ${on?"on":""}" data-m="${m}"><span class="nm">${esc(mName(m))}</span><span class="sub">No. ${m} · ${M.questions.length} questions${r?` · ${scoreOf(r)}%`:""}${M.progress?" · in progress":""}</span></button><button class="sh-del" data-del="${m}" title="Delete ${esc(mName(m))}" aria-label="Delete ${esc(mName(m))}">${IC.bin}</button></div>`}).join("")||`<p class="sh-empty">No practice exams yet.</p>`}
@@ -644,7 +756,7 @@ function shell(body){
       </nav>
       <main class="sh-body" id="shBody">${body}</main>
     </div>
-    <div class="pv-foot"><div class="lft"><span class="disc">Free, independent practice tool. Not affiliated with or endorsed by PMI, Pearson VUE or any course provider.</span></div><div class="r"><button id="tAbout"><span>About &amp; licenses</span></button></div></div>
+    <div class="pv-foot"><div class="lft"><span class="disc">${xtype==="gre"?"Free, independent practice tool. Not affiliated with or endorsed by ETS. GRE is a registered trademark of ETS.":"Free, independent practice tool. Not affiliated with or endorsed by PMI, Pearson VUE or any course provider."}</span></div><div class="r"><button id="tAbout"><span>About &amp; licenses</span></button></div></div>
   </div>`;
   $("#tAbout").onclick=about;
   $("#tImpQ").onclick=()=>pickFile(null);
@@ -658,9 +770,11 @@ function shell(body){
   document.querySelectorAll(".sh-item.mk").forEach(b=>b.onclick=()=>openMock(+b.dataset.m));
   document.querySelectorAll(".sh-del").forEach(b=>b.onclick=e=>{e.stopPropagation();mockAction(+b.dataset.del,"del")});
   $("#sAdd").onclick=()=>examDialog(null);
+  document.querySelectorAll(".xsw [data-x]").forEach(b=>b.onclick=()=>setXtype(b.dataset.x));
 }
 const TPL_B64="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";
 function downloadTemplate(){
+  if(xtype==="gre")return greTemplate();
   const bin=atob(TPL_B64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([u],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
   a.download="MOCKA-questions-template.xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -695,7 +809,7 @@ function about(){showModal(`<h3 class="hlogo">About <span class="wm" role="img" 
   <p>This app includes <b>SheetJS Community Edition</b> (xlsx 0.18.5) to read Excel files. Copyright (C) 2012-present SheetJS LLC. Licensed under the Apache License, Version 2.0.</p>
   <details><summary>Show the Apache License 2.0</summary><pre class="lic">${esc(APACHE2)}</pre></details>
   <div class="row end"><button class="btn" data-close>Close</button></div>`)}
-function howTo(){showModal(`<h3>User guide</h3><div class="guide">
+function howTo(){if(xtype==="gre")return greGuide();showModal(`<h3>User guide</h3><div class="guide">
   <p><b>MOCKA</b> lets you practise full-length timed exams in a screen that looks and works like the exam-center testing screen. Everything runs offline in this one file.</p>
   <h4>Try it first</h4>
   <p>Add two short demo exams with fun general-knowledge questions and puzzles: <b>Fun Facts</b> (20 questions, a picture question and a 2-minute break after question 10) and <b>Brain Teasers</b> (15 questions, use the calculator). Delete them with the bin icon when you’re done.</p>
@@ -728,7 +842,8 @@ function howTo(){showModal(`<h3>User guide</h3><div class="guide">
 
 /* ---------- All practice exams ---------- */
 function dash(){
-  const ids=mockIds();
+  const ids=typeIds();
+  if(!ids.length&&xtype==="gre")return greEmpty();
   if(!ids.length){shell(`<h1 class="sh-h1">Practice Exams</h1><div class="rv-card empty"><p>No practice exams yet.</p><p class="note">Add a practice exam with its questions and images, or use Bulk import questions for an Excel file that contains several mocks. New here? Click <b>Try demo exams</b> to add two short fun exams and see how everything works.</p><div class="row"><button class="btn" id="eAdd">Add practice exam</button><button class="btn ghost" id="eImp">Bulk import questions</button><button class="btn ghost" id="eDemo">Try demo exams</button><button class="btn ghost" id="eTpl">Download template</button><button class="btn ghost" id="eGuide">User guide</button></div></div>`);
     $("#eImp").onclick=()=>pickFile(null);$("#eAdd").onclick=()=>examDialog(null);$("#eGuide").onclick=howTo;$("#eTpl").onclick=downloadTemplate;$("#eDemo").onclick=loadDemo;return}
   const reps=ids.map(m=>({M:DB.mocks[m],a:repAtt(DB.mocks[m])})).filter(x=>x.a);
@@ -737,12 +852,13 @@ function dash(){
   const tab=UI.dashTab;
   let body=`<h1 class="sh-h1">Results</h1><p class="sh-sub">The results show the average statistics of questions answered across all practice exams (latest attempt of each).</p>
    <div class="tiles">${tile("Correct",st.pct==null?"–":st.pct+"%")}${tile("Practice Exams Taken",`${reps.length} of ${withQ}`)}${tile("Avg. Answer Time",fmtHMS(st.avg))}${tile("Avg. Correct Answer Time",fmtHMS(st.avgOk))}${tile("Avg. Incorrect Answer Time",fmtHMS(st.avgBad))}</div>
-   <div class="sh-tabs"><button data-t="exams" class="${tab==="exams"?"on":""}">Practice Exams</button><button data-t="reports" class="${tab==="reports"?"on":""}">Reports</button></div>`;
+   <div class="sh-tabs"><button data-t="exams" class="${tab==="exams"?"on":""}">Practice Exams</button><button data-t="reports" class="${tab==="reports"?"on":""}">Reports</button>${xtype==="gre"?`<button data-t="log" class="${tab==="log"?"on":""}">Error log</button>`:""}</div>`;
   if(tab==="exams"){
     body+=`<div class="rv-card"><table class="rv-t sh-t"><colgroup><col style="width:7%"><col style="width:30%"><col style="width:15%"><col style="width:14%"><col style="width:17%"><col></colgroup>
       <thead><tr><th>No.</th><th>Practice Exam Name</th><th>Length</th><th>Exam Time</th><th>% Correct</th><th>Status</th></tr></thead><tbody>
       ${ids.map(m=>{const M=DB.mocks[m],r=repAtt(M);return `<tr><td>${m}</td><td><button class="lnk u" data-m="${m}">${esc(mName(m))}</button></td><td>${M.questions.length} Questions</td><td>${fmtHMS(M.minutes*60000)}</td><td>${r?`${scoreOf(r)}% (${r.score} / ${r.total})`:"–"}</td><td>${statusPill(M)}</td></tr>`}).join("")}
       </tbody></table></div>`;
+  }else if(tab==="log"&&xtype==="gre"){body+=greErrLog()
   }else{
     const rows=[];ids.forEach(m=>{const M=DB.mocks[m];M.attempts.forEach((a,i)=>rows.push({m,M,a,i}))});rows.sort((x,y)=>y.a.finished-x.a.finished);
     body+=`<h2 class="sh-h2">Previous Score Reports</h2>${rows.length?`<div class="rv-card"><table class="rv-t sh-t"><colgroup><col style="width:28%"><col style="width:14%"><col style="width:13%"><col style="width:13%"><col style="width:16%"><col></colgroup>
@@ -754,6 +870,7 @@ function dash(){
   document.querySelectorAll(".sh-tabs [data-t]").forEach(b=>b.onclick=()=>{UI.dashTab=b.dataset.t;render()});
   document.querySelectorAll(".sh-t .lnk[data-m]").forEach(b=>b.onclick=()=>openMock(+b.dataset.m));
   document.querySelectorAll("tr.click").forEach(r=>r.onclick=()=>{openMock(+r.dataset.m);UI.sel[+r.dataset.m]=+r.dataset.i;render()});
+  if(tab==="log"&&xtype==="gre")greErrLogWire();
 }
 
 /* ---------- one practice exam ---------- */
@@ -764,7 +881,7 @@ function mock(){
   const startLbl=M.progress?`Resume Exam (${fmtT(M.progress.remaining)} left)`:ca.length?"Retake Exam":"Start Exam";
   let body=`<div class="mk-top"><div>
       <h1 class="sh-h1">${esc(mName(m))}</h1>
-      <div class="mk-meta">Exam no. ${m} · ${n?`${n} questions · ${M.minutes} minutes · ${brSummary(validBreaks(getBreaks(M),n))}`:"No questions yet"}${M.source?` · from ${esc(M.source)}`:""}</div>
+      <div class="mk-meta">Exam no. ${m} · ${isGre(M)&&M.sections.length?esc(greSecSummary(M)):n?`${n} questions · ${M.minutes} minutes · ${brSummary(validBreaks(getBreaks(M),n))}`:"No questions yet"}${M.source?` · from ${esc(M.source)}`:""}</div>
       <div class="mk-links"><button class="lnk" data-a="rename">Rename</button><button class="lnk" data-a="load">${n?"Replace questions / images":"Load questions / images"}</button><button class="lnk" data-a="time">Exam settings</button>${M.progress?`<button class="lnk" data-a="discard">Discard exam in progress</button>`:""}<button class="lnk" data-a="del">Delete practice exam</button></div>
     </div><button class="rv-btn" id="mStart" ${n?"":"disabled"}>${startLbl}</button></div>`;
   const imgs=imagesOf(m);
@@ -775,7 +892,7 @@ function mock(){
       <label class="attsel">Attempt <select id="attSel">${M.attempts.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<option value="${i}" ${i===ai?"selected":""}>${fmtD(x.finished)} · ${x.mode==="exam"?"Exam":"Practice"} mode · ${x.kind==="wrong"?"Missed only":"Full"} · ${scoreOf(x)}%${isCur(M,x)?"":" · previous question set"}</option>`).join("")}</select></label></div>
       <p class="sh-sub">The results show the statistics of questions answered in this attempt.${a.timeUp?" Time ran out and the exam was submitted automatically.":""}${brkLine(a)}</p>
       ${!isCur(M,a)||a.qcount!==n?`<p class="sh-warn">The questions of this practice exam were replaced after this attempt, so the review may not match what you saw.</p>`:""}
-      <div class="tiles">${tile("Correct",scoreOf(a)+"%")}${tile("Questions Taken",`${ans} of ${a.total}`)}${tile("Avg. Answer Time",fmtHMS(st.avg))}${tile("Avg. Correct Answer Time",fmtHMS(st.avgOk))}${tile("Avg. Incorrect Answer Time",fmtHMS(st.avgBad))}</div>`;
+      <div class="tiles">${tile("Correct",scoreOf(a)+"%")}${tile("Questions Taken",`${ans} of ${a.total}`)}${tile("Avg. Answer Time",fmtHMS(st.avg))}${tile("Avg. Correct Answer Time",fmtHMS(st.avgOk))}${tile("Avg. Incorrect Answer Time",fmtHMS(st.avgBad))}</div>${isGre(M)?greResultExtra(M,a):""}`;
   }else if(n){
     body+=`<h2 class="sh-h2">Results</h2><div class="rv-card empty"><p>No attempts yet.</p><p class="note">Click <b>${startLbl}</b> to begin. Results, question review and category scores appear here after you finish.</p></div>`;
   }else{
@@ -801,6 +918,7 @@ function mock(){
   document.querySelectorAll("[data-delimg]").forEach(b=>b.onclick=async()=>{await delImage(b.dataset.delimg);render();toast("Image removed")});
   $("#gImp")&&($("#gImp").onclick=()=>examDialog(m));
   document.querySelectorAll(".mk-links [data-a]").forEach(b=>b.onclick=()=>mockAction(m,b.dataset.a));
+  if(isGre(M)&&a)greMockWire(M,a);
 }
 function qrList(M,a){
   const f=UI.filter;return a.order.map((i,k)=>k).filter(k=>{const i=a.order[k],q=M.questions[i];if(!q)return false;const ch=a.answers[i]||[];
@@ -830,6 +948,7 @@ function mockAction(m,act){
   if(act==="load") examDialog(m);
   if(act==="rename"){showModal(`<h3>Rename practice exam</h3><input type="text" id="nmIn" value="${esc(M.name)}" placeholder="${esc(defName(namesInUse(M)))}" maxlength="80" style="width:100%"><div class="row end"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="nmOk">Save</button></div>`);
     const ok=()=>{M.name=$("#nmIn").value.trim()||defName(namesInUse(M));save();closeModal();render()};$("#nmOk").onclick=ok;$("#nmIn").onkeydown=e=>{if(e.key==="Enter")ok()};$("#nmIn").select()}
+  if(act==="time"&&isGre(M))return greSettings(m);
   if(act==="time"){
     const n=M.questions.length;
     showModal(`<h3>Exam settings</h3><div id="exSet"></div>${M.progress?`<p class="note">Changes apply from your next attempt, not to the exam in progress.</p>`:""}
@@ -934,6 +1053,7 @@ function brkLine(a){
   return " "+a.breaks.map(b=>`Break after question ${b.after}: ${b.used<1000?"not taken":fmtT(b.used)}${b.over>=1000?` (${fmtT(b.over)} over, taken from exam time)`:""}.`).join(" ");
 }
 function startDialog(m){
+  if(isGre(DB.mocks[m]))return greStartDialog(m);
   const M=DB.mocks[m], ca=curAtt(M), last=ca[ca.length-1];
   const wrongIdx=last?M.questions.map((_,i)=>i).filter(i=>last.order.includes(i)&&!isRight(M.questions[i],last.answers[i])):[];
   const valid=last&&last.qcount===M.questions.length;
@@ -1005,12 +1125,13 @@ function resume(m){
 }
 function spend(dt){ // during a break only the time beyond the break length is taken from the exam time
   const p=S.p;
+  if(p.gre){greSpend(dt);return}
   if(p.screen==="break"&&p.brk){const b=p.brk;b.used+=dt;const due=Math.max(0,b.used-b.ms);p.remaining-=due-(b.taken||0);b.taken=due}
   else p.remaining-=dt;
 }
 function tick(){
   if(view!=="exam"||S.paused) return;
-  const now=Date.now(),dt=now-S.mark;S.mark=now;spend(dt);
+  const now=Date.now(),dt=now-S.mark;S.mark=now;if(S.p.gre)return greTick(dt,now);spend(dt);
   if(S.p.screen==="q"&&!pvDlg){const qi=S.p.order[S.p.pos];S.p.qtime=S.p.qtime||{};S.p.qtime[qi]=(S.p.qtime[qi]||0)+dt}
   if(S.p.remaining<=0){S.p.remaining=0;finish(true);return}
   const t=$("#timer");if(t){t.textContent=fmtT(S.p.remaining);t.classList.toggle("low",S.p.remaining<5*60000)}
@@ -1265,6 +1386,7 @@ function calcKey(v){
   calcShow();
 }
 function finish(timeUp){
+  if(S&&S.p&&S.p.gre)return greFinish(timeUp);
   clearInterval(tickId);closeCalc();closeDlg();
   const M=DB.mocks[cur],p=S.p;let score=0;const by={};logBreak(p);
   p.order.forEach(i=>{const q=M.questions[i],ok=isRight(q,p.answers[i]);if(ok)score++;if(q.d){by[q.d]=by[q.d]||{r:0,t:0};by[q.d].t++;if(ok)by[q.d].r++}});
@@ -1274,6 +1396,538 @@ function finish(timeUp){
   if(timeUp) toast("Time’s up. Your exam was submitted automatically.");
 }
 
+
+/* ====================================================================
+   GRE exam type. Everything below only runs for exams with M.type==="gre".
+   PMP / PMI-ACP exams (no type) keep the original code paths unchanged.
+   ==================================================================== */
+const GLET="ABCDEFGHIJ";
+const GKIND={AW:"Analytical Writing",V:"Verbal Reasoning",Q:"Quantitative Reasoning"};
+const GSHORT={AW:"Writing",V:"Verbal",Q:"Quant"};
+const GTYPES={
+  mc:{name:"Single answer (ovals)",k:"VQ"},ma:{name:"Select one or more (boxes)",k:"VQ"},m2:{name:"Select exactly two (boxes)",k:"Q"},
+  tc1:{name:"Text completion, 1 blank",k:"V"},tc2:{name:"Text completion, 2 blanks",k:"V"},tc3:{name:"Text completion, 3 blanks",k:"V"},
+  se:{name:"Sentence equivalence",k:"V"},sp:{name:"Select a sentence in the passage",k:"V"},
+  qc:{name:"Quantitative comparison",k:"Q"},ne:{name:"Numeric entry",k:"Q"},nf:{name:"Numeric entry, fraction",k:"Q"}};
+const GQC=["Quantity A is greater.","Quantity B is greater.","The two quantities are equal.","The relationship cannot be determined from the information given."];
+let xtype=(()=>{try{return localStorage.getItem("mocka-type")==="gre"?"gre":"pmi"}catch(e){return "pmi"}})();
+function setXtype(t){xtype=t;try{localStorage.setItem("mocka-type",t)}catch(e){}if(UI.dashTab==="log")UI.dashTab="exams";view="dash";render()}
+const isGre=M=>!!M&&M.type==="gre";
+function typeIds(){return mockIds().filter(m=>isGre(DB.mocks[m])===(xtype==="gre"))}
+function gBlanks(t){return t==="tc2"?2:t==="tc3"?3:1}
+function gN(q){if(q.t==="qc")return 4;if(q.t==="se")return 6;if(q.t==="tc1")return 5;if(q.t==="tc2"||q.t==="tc3")return 3*gBlanks(q.t);return q.n||(q.o&&q.o.filter(Boolean).length)||5}
+function gNum(s){s=String(s??"").replace(/[,\s$%]/g,"").replace(/−/g,"-");if(!s)return NaN;const f=s.match(/^(-?(?:\d+\.?\d*|\.\d+))\/(-?(?:\d+\.?\d*|\.\d+))$/);if(f){const b=+f[2];return b?+f[1]/b:NaN}return /^-?(?:\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN}
+function gRanges(key){return String(key||"").split(/\s+or\s+|;/i).map(s=>s.trim()).filter(Boolean).map(s=>{const m=s.split(/\s+to\s+/i);if(m.length===2){const a=gNum(m[0]),b=gNum(m[1]);return isNaN(a)||isNaN(b)?null:{lo:Math.min(a,b),hi:Math.max(a,b)}}const a=gNum(s);return isNaN(a)?null:{lo:a,hi:a}}).filter(Boolean)}
+function gNumRight(q,ans){ans=ans||[];let v;if(q.t==="nf"){const d=gNum(ans[1]);if(!d)return false;v=gNum(ans[0])/d}else v=gNum(ans[0]);if(isNaN(v))return false;return gRanges(q.key).some(r=>v>=r.lo-1e-9&&v<=r.hi+1e-9)}
+function gComplete(q,ch){ch=ch||[];if(!ch.length)return false;if(q.t==="se"||q.t==="m2")return ch.length===2;if(q.t==="tc2"||q.t==="tc3")return ch.length===gBlanks(q.t);if(q.t==="nf")return String(ch[0]||"").trim()!==""&&String(ch[1]||"").trim()!=="";if(q.t==="ne")return String(ch[0]||"").trim()!=="";return true}
+function gFmt(q,ch){ch=ch||[];if(!ch.length)return "—";if(q.t==="ne")return String(ch[0]).trim()+(q.u&&!/^[$€£]/.test(q.u)?q.u:"");if(q.t==="nf")return `${ch[0]||"_"}/${ch[1]||"_"}`;if(q.t==="sp")return "Sentence "+(ch[0]+1);return ch.slice().sort((a,b)=>a-b).map(k=>GLET[k]).join(q.t==="tc2"||q.t==="tc3"?" ":", ")}
+function gKeyFmt(q){if(q.t==="ne"||q.t==="nf")return String(q.key||"");return gFmt(q,q.a)}
+const gSecLabel=(M,s)=>{const sec=M.sections[s];const same=M.sections.filter(x=>x.kind===sec.kind).length>1;return GSHORT[sec.kind]+(same?" "+(M.sections.slice(0,s+1).filter(x=>x.kind===sec.kind).length):"")};
+function gDefMin(kind,n){if(kind==="AW")return 30;if(n===12)return kind==="V"?18:21;if(n===15)return kind==="V"?23:26;return Math.ceil(n*(kind==="V"?1.5:1.75)*2)/2}
+function gTotalMin(M){return Math.round((M.sections||[]).reduce((s,x)=>s+(+x.min||0),0)*10)/10}
+function greSecSummary(M){return (M.sections||[]).map((s,i)=>`${gSecLabel(M,i)} ${s.kind==="AW"?"essay":M.questions.filter(q=>q.sec===i).length+" Q"} / ${s.min} min`).join(" · ")}
+function gSplitSent(text){return (String(text||"").replace(/\s+/g," ").trim().match(/[^.!?]+(?:[.!?]+["”’')\]]*|$)\s*/g)||[]).map(s=>s.trim()).filter(Boolean)}
+function gPsg(M,g){return g&&M.psg&&M.psg[g]?M.psg[g]:null}
+function gPsgImg(m,g){return g?IMGC[imgKey(m,"p"+g)]||null:null}
+
+/* ---------- Excel import (GRE template) ---------- */
+const GTYPE_ALIAS={mc:"mc",single:"mc",singleanswer:"mc",oval:"mc",ovals:"mc",ma:"ma",multi:"ma",selectall:"ma",selectoneormore:"ma",boxes:"ma",m2:"m2",two:"m2",selecttwo:"m2",selectexactlytwo:"m2",tc1:"tc1",tc2:"tc2",tc3:"tc3",textcompletion:"tc1",se:"se",sentenceequivalence:"se",sp:"sp",selectinpassage:"sp",selectsentence:"sp",qc:"qc",quantitativecomparison:"qc",comparison:"qc",ne:"ne",numeric:"ne",numericentry:"ne",nf:"nf",fraction:"nf",numericentryfraction:"nf",essay:"aw",aw:"aw",issue:"aw",writing:"aw"};
+const isGreRows=rows=>!!rows.length&&rows.some(r=>{const ks=Object.keys(r).map(norm);return ks.includes("section")&&(ks.includes("type")||ks.includes("answertype"))});
+function gSecKind(s){s=String(s||"").toLowerCase();if(/writ|essay|issue|^aw/.test(s))return "AW";if(/quan|math|^q/.test(s))return "Q";if(/verb|^v/.test(s))return "V";return null}
+function parseGreRows(rows,forceMock){
+  const out={},names={},problems=[],secs={};
+  rows.forEach((r,ri)=>{
+    const g={};for(const k in r)g[norm(k)]=r[k];
+    const pick=(...ks)=>{for(const k of ks)if(g[k]!==undefined&&String(g[k]).trim()!=="")return String(g[k]).trim();return ""};
+    const raw=pick("mock","mocknumber","exam","examnumber","test");
+    const mock=forceMock||(raw===""?1:parseInt(raw));
+    if(!(mock>0)){problems.push(`Row ${ri+2}: Exam must be a whole number`);return}
+    const secName=pick("section","sectionname");const kind=gSecKind(secName);
+    let t=GTYPE_ALIAS[norm(pick("type","answertype"))]||(kind==="AW"?"aw":"");
+    const q=pick("question","questiontext","prompt");
+    if(!secName&&!t&&!q)return;
+    if(!kind){problems.push(`Row ${ri+2}: Section must be Writing, Verbal or Quant`);return}
+    out[mock]=out[mock]||[];secs[mock]=secs[mock]||[];
+    const nm=pick("mockname","examname","name");if(nm&&!forceMock&&!names[mock])names[mock]=nm;
+    const S=secs[mock];let si=S.findIndex(x=>x.name===secName);
+    if(si<0){S.push({name:secName,kind,min:+pick("minutes","sectionminutes","time")||0});si=S.length-1}
+    else if(!S[si].min&&+pick("minutes","sectionminutes","time"))S[si].min=+pick("minutes","sectionminutes","time");
+    if(kind==="AW"){S[si].prompt=q;S[si].instr=pick("explanation","instructions","task");return}
+    if(!t){problems.push(`Row ${ri+2}: unknown answer type “${pick("type","answertype")}”`);return}
+    const opts=[];for(const l of "abcdefghi")opts.push(pick(l,"option"+l));while(opts.length&&!opts[opts.length-1])opts.pop();
+    const no=pick("no","number","num","id","questionno","questionnumber")||String(out[mock].length+1);
+    const corr=pick("correct","correctanswer","answer","key");
+    const qq={no,q:q||"",o:opts,a:[],e:pick("explanation","explain","rationale","why"),d:pick("domain","category","topic","area"),t,sec:si,g:pick("passagegroup","group","passageno"),u:pick("unit"),key:"",n:+pick("choices","options","numberofchoices")||0,psg:pick("passage","passagetext")};
+    if(t==="ne"||t==="nf"){if(!gRanges(corr).length){problems.push(`Q${no}: Correct must be a number (e.g. 12.5, 3/4, or 4 to 5)`);return}qq.key=corr}
+    else{
+      const ls=corr.toUpperCase().replace(/[^A-I]/g,"").split("").map(c=>GLET.indexOf(c));
+      if(t==="tc2"||t==="tc3"){qq.a=ls.map((x,b)=>x>=3*b&&x<3*b+3?x:x<3?3*b+x:-1)}else qq.a=[...new Set(ls)];
+      qq.a.sort((x,y)=>x-y);
+      if(t==="sp"&&/^\d+$/.test(corr))qq.a=[+corr-1];
+      if(!qq.a.length||qq.a.some(x=>x<0)){problems.push(`Q${no}: no valid correct answer`);return}
+      if(!qq.n)qq.n=Math.max(opts.length,t==="ma"?3:t==="m2"?4:5);
+    }
+    out[mock].push(qq);
+  });
+  for(const m in out){const S=secs[m]||[];out[m].greSecs=S.map((s,i)=>({kind:s.kind,name:s.name,min:s.min||gDefMin(s.kind,out[m].filter(q=>q.sec===i).length),prompt:s.prompt||"",instr:s.instr||""}));
+    const psg={};out[m].forEach(q=>{if(q.g&&q.psg){psg[q.g]={text:q.psg}}delete q.psg});out[m].grePsg=psg;
+    if(!out[m].length&&S.some(s=>s.kind==="AW"))out[m].awOnly=true}
+  return {out,names,problems,gre:true};
+}
+function greApply(M,qs){M.type="gre";M.sections=qs.greSecs||[];M.psg=qs.grePsg||{};M.minutes=gTotalMin(M)}
+function greTemplate(){
+  const rows=[["Exam","Exam name","Section","Minutes","No","Type","Question","A","B","C","D","E","F","G","H","I","Correct","Passage group","Passage","Unit","Explanation","Domain"],
+    [1,"My GRE test","Writing",30,"","essay","Cities should spend more on public parks than on new roads.","","","","","","","","","","","","","","Write a response in which you discuss the extent to which you agree or disagree with the statement and explain your reasoning.",""],
+    [1,"","Verbal 1",18,1,"tc2","Far from being (i)_____, the committee’s report was so (ii)_____ that readers finished it in minutes.","exhaustive","brief","witty","lengthy","concise","obscure","","","","AE","","","","Example only: blank (i) = A, blank (ii) = E.","Text completion"],
+    [1,"","Verbal 1","",2,"se","The guide was so _____ that even beginners understood every step.","clear","lucid","dense","thorough","vague","long","","","","AB","","","","Example only: clear and lucid give sentences alike in meaning.","Sentence equivalence"],
+    [1,"","Verbal 1","",3,"ma","According to the passage, which of the following are true of the town’s library?","It opened before the school","It is open every day","It moved to a new building","","","","","","","AC",1,"The town library opened in 1902, ten years before the first school. It moved to a larger building in 1980. Today it is closed on Mondays.","","Example only.","Reading"],
+    [1,"","Quant 1",21,4,"qc","x > 0. Quantity A: x + 1. Quantity B: x.","","","","","","","","","","A","","","","Example only: x + 1 is always 1 more than x.","Algebra"],
+    [1,"","Quant 1","",5,"ne","A notebook costs $2.50. What do 6 notebooks cost?","","","","","","","","","","15","","","$","Example only: 6 × 2.50 = 15.","Arithmetic"],
+    [1,"","Quant 1","",6,"nf","What fraction of 12 is 3? Give your answer as a fraction.","","","","","","","","","","1/4","","","","Example only: 3/12 = 1/4; 3/12 is also accepted.","Arithmetic"]];
+  const help=[["Column","What to enter"],["Exam","Number of the exam in this file (1, 2 …). Rows with the same number become one exam."],["Exam name","Optional, on the first row of the exam."],
+    ["Section","Writing, Verbal or Quant, with a number if there are several (Verbal 1, Quant 2 …). Sections run in the order they first appear; each has its own timer and you can’t go back."],
+    ["Minutes","Optional, on the first row of a section. If empty: Writing 30; Verbal 12 Q = 18, 15 Q = 23; Quant 12 Q = 21, 15 Q = 26; otherwise about 1.5 (Verbal) or 1.75 (Quant) min per question."],
+    ["No","Question number. Name images after it, e.g. 7.png. A passage image is named p<group>.png, e.g. p1.png."],
+    ["Type","mc = single answer (ovals) · ma = select one or more · m2 = select exactly two · tc1 / tc2 / tc3 = text completion with 1–3 blanks · se = sentence equivalence · sp = select a sentence in the passage · qc = quantitative comparison · ne = numeric entry · nf = fraction · essay = Issue task (Writing section)"],
+    ["Question","The question text (or a short reference if the question is in an image). For essay rows: the Issue statement."],
+    ["A … I","Answer choices (optional; letters are shown if empty). Text completion: blank (i) = A–C, (ii) = D–F, (iii) = G–I. Sentence equivalence: A–F."],
+    ["Correct","Letters, e.g. C, AC, BE, ADH. Select-in-passage: the sentence number. Numeric: a number, fraction (3/4), several answers with “or”, or a range “4 to 5”."],
+    ["Passage group / Passage","Give questions on the same passage the same group number. Put the passage text on one of them (or add an image p<group>.png). It is shown on the left."],
+    ["Unit","Numeric entry only, e.g. $ or %."],["Explanation","Shown in Question Review after the exam. For essay rows: the task instructions."],["Domain","Topic, used for Category Scores (e.g. Algebra, Geometry, Reading)."]];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),"Questions");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(help),"How to fill in");
+  XLSX.writeFile(wb,"MOCKA-GRE-template.xlsx");toast("Template downloaded: MOCKA-GRE-template.xlsx");
+}
+/* ready-made exam packages (.json) */
+async function importPackage(file){
+  let d;try{d=JSON.parse(await file.text());if(d.app!=="mocka"||d.kind!=="exams"||!Array.isArray(d.exams))throw 0}catch(_){showModal(`<h3>Couldn’t read that file</h3><p>It isn’t a MOCKA exam file.</p><div class="row end"><button class="btn" data-close>OK</button></div>`);return}
+  const have=new Set(Object.values(DB.mocks).map(M=>M.src).filter(Boolean)),added=[],skipped=[];
+  for(const x of d.exams){
+    if(x.src&&have.has(x.src)){skipped.push(x.name);continue}
+    const id=nextId(),M=newMock(id,x.name||defName());DB.mocks[id]=M;
+    M.type=x.type==="gre"?"gre":undefined;M.src=x.src||"";M.source=file.name;M.sections=x.sections||[];M.psg=x.psg||{};
+    M.questions=(x.questions||[]).map(q=>({no:String(q.no),q:q.q||"",o:q.o||[],a:q.a||[],e:q.e||"",d:q.d||"",t:q.t,sec:q.sec||0,g:q.g||"",u:q.u||"",key:q.key||"",n:q.n||0}));
+    M.loadedAt=Date.now();M.sig=qsig(M.questions);M.minutes=isGre(M)?gTotalMin(M):(x.minutes||Math.round(M.questions.length*1.5));
+    for(const no in x.images||{})await putImage(imgKey(id,normNo(no)),x.images[no]);
+    added.push(M.name);
+  }
+  save();if(added.length&&d.exams.some(x=>x.type==="gre"))xtype="gre",localStorage.setItem("mocka-type","gre");view="dash";render();
+  showModal(`<h3>Import exams</h3>${added.length?`<p><b>${added.length} exam${added.length>1?"s":""} added:</b><br>${added.map(esc).join("<br>")}</p>`:""}${skipped.length?`<p class="note">${skipped.length} already in your list, skipped: ${skipped.map(esc).join(", ")}</p>`:""}${d.note?`<p class="note">${esc(d.note)}</p>`:""}<div class="row end"><button class="btn" data-close>OK</button></div>`);
+}
+
+/* ---------- start ---------- */
+function greStartDialog(m){
+  const M=DB.mocks[m],ca=curAtt(M),last=ca[ca.length-1];
+  const wrongIdx=last?M.questions.map((_,i)=>i).filter(i=>last.order.includes(i)&&!isRight(M.questions[i],last.answers[i])):[];
+  showModal(`<h3>${ca.length?"Retake":"Start"} ${esc(mName(m))}</h3>
+    <p>${esc(greSecSummary(M))}. Each section has its own timer, and you can’t go back to a section once you leave it. The timer starts when you click Continue on the first section.</p>
+    <p class="lbl">Questions</p>
+    <label class="opt-l"><input type="radio" name="kind" value="full" checked> ${M.sections.length>1?"Full test, all sections":"All questions"} (${gTotalMin(M)} min)</label>
+    ${M.sections.length>1?`<label class="opt-l"><input type="radio" name="kind" value="sec"> One section: <select id="gSec">${M.sections.map((s,i)=>`<option value="${i}">${gSecLabel(M,i)} (${s.kind==="AW"?"essay":M.questions.filter(q=>q.sec===i).length+" Q"}, ${s.min} min)</option>`).join("")}</select></label>`:""}
+    ${ca.length?`<label class="opt-l ${wrongIdx.length?"":"dis"}"><input type="radio" name="kind" value="wrong" ${wrongIdx.length?"":"disabled"}> Only the ${wrongIdx.length} I got wrong or skipped last time</label>`:""}
+    <p class="lbl">Mode</p>
+    <label class="opt-l"><input type="radio" name="mode" value="exam" checked> Exam mode – like the real test, no pause</label>
+    <label class="opt-l"><input type="radio" name="mode" value="practice"> Practice mode – pause, comment, highlight and strikethrough</label>
+    <div class="row end"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="go">Start</button></div>`);
+  if($("#gSec"))$("#gSec").onfocus=()=>{document.querySelector('input[name="kind"][value="sec"]').checked=true};
+  $("#go").onclick=()=>{
+    const kind=(document.querySelector('input[name="kind"]:checked')||{value:"full"}).value,mode=(document.querySelector('input[name="mode"]:checked')||{value:"exam"}).value;
+    const want=kind==="sec"?[+$("#gSec").value]:M.sections.map((_,i)=>i);
+    const order=[],secs=[];
+    want.forEach(si=>{const s=M.sections[si];
+      let qs=M.questions.map((q,i)=>i).filter(i=>M.questions[i].sec===si);
+      if(kind==="wrong"){if(s.kind==="AW")return;const all=qs.length;qs=qs.filter(i=>wrongIdx.includes(i));if(!qs.length)return;
+        secs.push({sec:si,start:order.length,n:qs.length,limit:Math.max(60000,Math.round(s.min*60000*qs.length/all))})}
+      else secs.push({sec:si,start:order.length,n:qs.length,limit:Math.round(s.min*60000)});
+      order.push(...qs)});
+    secs.forEach(x=>{x.remain=x.limit;x.used=0});
+    const lim=secs.reduce((a,x)=>a+x.limit,0);
+    M.progress={kind:kind==="wrong"?"wrong":"full",mode,order,answers:{},flags:[],pos:0,remaining:secs[0].limit,limit:lim,started:Date.now(),qtime:{},screen:"gre",seen:[],marks:{},comments:{},
+      gre:{si:0,phase:"intro",secs,essays:{},ret:null,ck:null,hide:false,secOnly:kind==="sec"}};
+    save();closeModal();resume(m);
+  };
+}
+
+/* ---------- running ---------- */
+let gcalc=null;
+const gTimed=ph=>["q","review","confirm","help"].includes(ph);
+const gCurSec=()=>S.p.gre.secs[S.p.gre.si];
+function greSpend(dt){const G=S.p.gre,c=G.secs[G.si];if(!c||!gTimed(G.phase))return;c.remain-=dt;c.used+=dt;S.p.remaining=Math.max(0,c.remain);
+  if(G.phase==="q"||(G.phase==="help"&&G.ret==="q")){const M=DB.mocks[cur],sec=M.sections[c.sec];if(sec.kind!=="AW"){const qi=S.p.order[S.p.pos];S.p.qtime[qi]=(S.p.qtime[qi]||0)+dt}}}
+function greTick(dt,now){
+  greSpend(dt);const G=S.p.gre,c=G.secs[G.si];
+  if(c&&gTimed(G.phase)&&c.remain<=0){c.remain=0;greEndSection(true);return}
+  const t=$("#gTmr");if(t&&c)t.textContent=gHms(c.remain);
+  if(!tick.n||now-tick.n>5000){tick.n=now;save()}
+}
+const gHms=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s/60)%60).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function greEndSection(timeUp){const p=S.p,G=p.gre,c=G.secs[G.si];c.timeUp=!!timeUp;G.phase="finished";gCloseCalc();closeModal();save();render()}
+function gStatus(k){const p=S.p,M=DB.mocks[cur],qi=p.order[k],q=M.questions[qi],ch=p.answers[qi]||[];if(!p.seen.includes(qi))return "Not Encountered";if(!ch.length)return "Not Answered";return gComplete(q,ch)?"Answered":"Incomplete"}
+const GI={
+  exit:`<svg viewBox="0 0 20 20"><rect x="5" y="2" width="10" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="2" width="6" height="16" fill="currentColor"/></svg>`,
+  mark:on=>on?`<svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>`:`<svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,
+  review:`<svg viewBox="0 0 20 20"><path d="M5 2h10v16l-5-4-5 4z" fill="currentColor"/></svg>`,
+  help:`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><text x="10" y="14.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#474344" font-family="Arial">?</text></svg>`,
+  back:`<svg viewBox="0 0 20 20"><path d="M2 10l7-6v4h9v4H9v4z" fill="currentColor"/></svg>`,
+  next:`<svg viewBox="0 0 20 20"><path d="M18 10l-7-6v4H2v4h9v4z" fill="currentColor"/></svg>`,
+  cont:`<svg viewBox="0 0 20 20"><path d="M2 9h13l-3-3M15 9l-3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  ret:`<svg viewBox="0 0 20 20"><path d="M18 9H5l3-3M5 9l3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  calc:`<svg viewBox="0 0 20 20"><rect x="4" y="1.5" width="12" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="3.5" width="8" height="3.5" fill="currentColor"/><g fill="currentColor"><rect x="6" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="12" y="9" width="2" height="2"/><rect x="6" y="12.5" width="2" height="2"/><rect x="9" y="12.5" width="2" height="2"/><rect x="12" y="12.5" width="2" height="2"/></g></svg>`,
+  goto:`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/></svg>`,
+  pause:`<svg viewBox="0 0 20 20"><rect x="5" y="4" width="3.5" height="12" fill="currentColor"/><rect x="11.5" y="4" width="3.5" height="12" fill="currentColor"/></svg>`,
+  com:`<svg viewBox="0 0 20 20"><path d="M3 3h14v10H8l-4 4v-4H3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  hl:`<svg viewBox="0 0 20 20"><rect x="2" y="12" width="16" height="5" fill="#ffff00"/><path d="M6 12l6-9 3 2-6 9z" fill="currentColor"/></svg>`,
+  st:`<svg viewBox="0 0 20 20"><path d="M3 10h14" stroke="currentColor" stroke-width="2"/><text x="10" y="15" font-size="13" text-anchor="middle" fill="currentColor" font-family="Arial">S</text></svg>`};
+const gB=(id,label,icon,cls="",dis=false)=>`<button class="tbtn ${cls}" id="${id}" ${dis?"disabled":""}>${label}${icon}</button>`;
+function greExam(){
+  const M=DB.mocks[cur],p=S.p,G=p.gre,c=G.secs[G.si],sec=M.sections[c.sec],N=G.secs.length,ph=G.phase,isAW=sec.kind==="AW",practice=p.mode!=="exam";
+  const k0=c.start,nQ=isAW?1:c.n,rel=isAW?0:p.pos-k0;
+  if(ph==="q"&&!isAW){const qi=p.order[p.pos];if(!p.seen.includes(qi)){p.seen.push(qi);save()}}
+  let btns="",body="",sub=`<b>Section ${G.si+1} of ${N}</b>`;
+  const showQ=["q","review","confirm"].includes(ph)||(ph==="help"&&G.ret!=="intro"&&G.ret!=="finished");
+  if(showQ&&!(ph==="confirm"&&G.ck==="end"))sub+=` | Question ${rel+1} of ${nQ}`;
+  const calcB=dis=>sec.kind==="Q"?gB("gCalcB","Calc",GI.calc,gcalc?"on":"",dis):"";
+  const prac=practice&&ph==="q"?gB("gPause","Pause",GI.pause)+(!isAW?gB("gCom","Comment",GI.com)+gB("gHl","Highlight",GI.hl)+gB("gSt","Strike",GI.st):""):practice?gB("gPause","Pause",GI.pause):"";
+  if(ph==="intro"){
+    btns=prac+(isAW?gB("gHelp","Help",GI.help)+gB("gNext","Next",GI.next,"",true)+gB("gCont","Continue",GI.cont,"blue")
+      :gB("gExit","Exit Section",GI.exit,"exit")+calcB(true)+gB("gMark","Mark",GI.mark(false),"",true)+gB("gRev","Review",GI.review,"",true)+gB("gHelp","Help",GI.help)+gB("gBack","Back",GI.back,"",true)+gB("gNext","Next",GI.next,"",true)+gB("gCont","Continue",GI.cont,"blue"));
+    body=`<div class="gpg">${gIntro(M,c)}<p>Select <b>Continue</b> to proceed.</p></div>`;
+  }else if(ph==="q"&&isAW){
+    btns=prac+gB("gHelp","Help",GI.help)+gB("gNext","Next",GI.next,"blue");body=gEssay(M,c);
+  }else if(ph==="q"){
+    const qi=p.order[p.pos],on=p.flags.includes(qi);
+    btns=prac+gB("gExit","Exit Section",GI.exit,"exit")+calcB(false)+gB("gMark","Mark",GI.mark(on),on?"on":"")+gB("gRev","Review",GI.review)+gB("gHelp","Help",GI.help)+gB("gBack","Back",GI.back,"blue",rel===0)+gB("gNext","Next",GI.next,"blue");
+    body=gQuestion(M,p,qi,rel);
+  }else if(ph==="review"){
+    btns=gB("gRet","Return",GI.ret,"blue")+gB("gGo","Go to Question",GI.goto,"blue");body=gReview(M,p,c);
+  }else if(ph==="confirm"&&G.ck==="end"){
+    btns=gB("gRev","Review",GI.review)+gB("gRet","Return",GI.ret,"blue")+gB("gCont","Continue",GI.cont,"blue");
+    body=`<div class="gpg"><h2>End of Section</h2><p>You have reached the end of this section. You have time remaining to review. As long as there is time remaining, you can check your work. Once you leave this section, you <b>WILL NOT</b> be able to return to it.</p><p>Select <b>Review</b> to go back to the Review screen.</p><p>Select <b>Return</b> to go to the last question in this section.</p><p>Select <b>Continue</b> to proceed to the ${G.si<N-1?"next section of the test":"end of the test"}.</p></div>`;
+  }else if(ph==="confirm"){
+    btns=gB("gRet","Return",GI.ret,"blue")+gB("gCont","Continue",GI.cont,"blue");
+    body=`<div class="gpg"><h2>${isAW?"Confirm Early Exit on Analytical Writing Section":"Confirm Exit Section"}</h2>${isAW?`<p>You still have time to write your response. As long as there is time remaining, you can keep writing or revising your response.</p><p>Select <b>Return</b> to keep writing or revising. Select <b>Continue</b> to leave this section.</p>`:`<p>You still have time remaining in this section. As long as there is time remaining, you can check your work.</p><p>Select <b>Return</b> to go back to the question you were on. Select <b>Continue</b> to leave this section.</p>`}<p>Once you leave this section you <b>WILL NOT</b> be able to return to it.</p></div>`;
+  }else if(ph==="finished"){
+    const last=G.si===N-1;btns=gB("gCont","Continue",GI.cont,"blue");
+    body=last&&!c.timeUp?`<div class="geos">End of session.</div>`:`<div class="gpg"><h2>${c.timeUp?"Section Time Expired":"Section Finished"}</h2>${c.timeUp?"<p>The time for this section has run out.</p>":""}<p>${last?"You have finished the last section.":"You have finished this section and now will begin the next one."}</p><p>Select <b>Continue</b> to ${last?"see your results":"proceed"}.</p></div>`;
+    if(last&&!c.timeUp)sub="";
+  }else if(ph==="help"){
+    btns=gB("gHRet","Return",GI.ret,"blue");body=gHelp(M,c);
+  }
+  const showTimer=gTimed(ph)&&!(ph==="help"&&(G.ret==="intro"||G.ret==="finished"));
+  const timer=`<span><span class="tm" id="gTmr" ${G.hide?'style="visibility:hidden"':""}>${gHms(c.remain)}</span><button class="ht" id="gHide">${G.hide?"⊕ Show Time":"⊖ Hide Time"}</button></span>`;
+  $("#app").innerHTML=`<div class="gre"><div class="gframe"><div class="gtb"><div class="glogo"><b>MOCKA</b><span>${esc(mName(cur))}</span></div><div class="gtbb">${btns}</div></div>
+    <div class="gsb"><span>${sub}</span>${showTimer?timer:""}</div><div class="gmain">${body}</div></div>
+    <div class="pausewall ${S.paused?"":"hide"}" id="wall"><div><h2>Paused</h2><p class="muted">The question is hidden and the timer is stopped.</p><div class="row" style="justify-content:center"><button class="btn" id="unpause">Continue</button><button class="btn ghost" id="exitHome">Save and exit</button></div></div></div></div>`;
+  gWire(M,p,G,c,sec);
+}
+function gIntro(M,c){
+  const s=M.sections[c.sec];
+  if(s.kind==="AW")return `<h2>Analytical Writing</h2><p>This section consists of a timed Analyze an Issue writing task. ${s.min===30?"Standard timing for this section is 30 minutes.":`Timing for this section is ${s.min} minutes.`} The timer displays the time remaining for the task.</p>`;
+  const n=c.n,min=Math.round(c.limit/6000)/10;
+  return `<h2 style="margin-bottom:6px;border:0">${GKIND[s.kind]}</h2><div class="gcnt">${n} Question${n>1?"s":""}<br>${min} minute${min===1?"":"s"}</div>
+  <p>For each question, indicate the best answer, using the directions given. If you need more detailed directions, select <b>Help</b> at any time.</p>
+  ${s.kind==="Q"?`<p><b>An on-screen calculator is available for each question in this section. To use the calculator, select the calculator button.</b></p>`:""}
+  <p>If a question has answer choices with <b>ovals</b> <span class="gov" style="display:inline-block;vertical-align:-2px"></span>, then the correct answer consists of a single choice. If a question has answer choices with <b>square boxes</b> <span class="gbx" style="display:inline-block;vertical-align:-3px"></span>, then the correct answer consists of one or more answer choices. Read the directions for each question carefully. The directions will indicate if you should select one or more answer choices.${s.kind==="V"?" To answer questions based on a reading passage, you may need to scroll to read the entire passage.":" To answer questions based on a data presentation, you may need to scroll to access the entire presentation."}</p>
+  ${s.kind==="Q"?`<p>All numbers used are real numbers.</p><p>All figures are assumed to lie in a plane unless otherwise indicated.</p><p>Geometric figures, such as lines, circles, triangles, and quadrilaterals, <b>are not necessarily</b> drawn to scale. That is, you should <b>not</b> assume that quantities such as lengths and angle measures are as they appear in a figure. You should assume, however, that lines shown as straight are actually straight, points on a line are in the order shown, and more generally, all geometric objects are in the relative positions shown. For questions with geometric figures, you should base your answers on geometric reasoning, not on estimating or comparing quantities by sight or by measurement.</p><p>Coordinate systems, such as <i>xy</i>-planes and number lines, <b>are</b> drawn to scale; therefore, you can read, estimate, or compare quantities in such figures by sight or by measurement.</p><p>Graphical data presentations, such as bar graphs, circle graphs, and line graphs, <b>are</b> drawn to scale; therefore, you can read, estimate, or compare data values by sight or by measurement.</p>`:""}`;
+}
+function gDir(q,kind){
+  if(q.t==="ma"&&kind==="V")return "Consider each of the choices separately and select all that apply.";
+  if(q.t==="tc1")return "Select one entry for the blank. Fill the blank in the way that best completes the text.";
+  if(q.t==="tc2"||q.t==="tc3")return "For each blank select one entry from the corresponding column of choices. Fill all blanks in the way that best completes the text.";
+  if(q.t==="se")return "Select the <u>two</u> answer choices that, when used to complete the sentence, fit the meaning of the sentence as a whole <u>and</u> produce completed sentences that are alike in meaning.";
+  return "";
+}
+const gPill=q=>({mc:"Select one answer choice.",qc:"Select one answer choice.",tc1:"Select one answer choice.",ma:"Select one or more answer choices.",m2:"Select two answer choices.",se:"Select two answer choices.",tc2:"Select one entry from each column.",tc3:"Select one entry from each column.",sp:"Select a sentence <u>in the passage</u>.",ne:"Enter your answer as an integer or a decimal in the answer box. Backspace to erase.",nf:"Enter your answer as a fraction, with the numerator and denominator in their respective answer boxes. Backspace to erase."})[q.t]||"";
+function gGroupRange(M,p,g){const ks=p.order.map((qi,k)=>M.questions[qi].g===g&&M.questions[qi].sec===M.questions[p.order[p.pos]].sec?k:-1).filter(k=>k>=0);const c=gCurSec(),a=ks[0]-c.start+1,b=ks[ks.length-1]-c.start+1;return a===b?`Question ${a} is based on this passage.`:`Questions ${a} to ${b} are based on this passage.`}
+function gQuestion(M,p,qi,rel){
+  const q=M.questions[qi],ch=p.answers[qi]||[],kind=M.sections[q.sec].kind,g=q.g,ps=gPsg(M,g),pimg=gPsgImg(cur,g),split=!!(g&&((ps&&ps.text)||pimg));
+  const mk=p.marks[qi]||{};
+  const sents=q.t==="sp"&&ps&&ps.text?gSplitSent(ps.text):null;
+  let left="";
+  if(split){const txt=ps&&ps.text?(sents?`<div class="gptext">${sents.map((t,k)=>`<span class="snt ${ch[0]===k?"sel":""}" data-s="${k}">${esc(t)}</span>`).join(" ")}</div>`:`<div class="gptext mk" data-mk="p">${mk.p??esc(ps.text)}</div>`):"";
+    left=`<div class="gpane l"><div class="gpbar">${gGroupRange(M,p,g)}</div>${txt}${pimg?`<div style="padding:0 14px"><img class="gqimg" src="${pimg}" alt="Passage"></div>`:""}</div>`}
+  const dir=gDir(q,kind),n=gN(q),lab=k=>q.o&&q.o[k]?esc(q.o[k]):GLET[k];
+  let ctl="";
+  if(q.t==="mc"||q.t==="qc")ctl=`<div class="gopts">${Array.from({length:n},(_,k)=>`<div class="gopt ${ch[0]===k?"sel":""}" data-k="${k}" role="radio" aria-checked="${ch[0]===k}" tabindex="0"><span class="gov"></span><span class="glab">${q.t==="qc"?GQC[k]:lab(k)}</span></div>`).join("")}</div>`;
+  else if(q.t==="ma"||q.t==="se"||q.t==="m2")ctl=`<div class="gopts">${Array.from({length:n},(_,k)=>`<div class="gopt ${ch.includes(k)?"sel":""}" data-k="${k}" role="checkbox" aria-checked="${ch.includes(k)}" tabindex="0"><span class="gbx"></span><span class="glab">${lab(k)}</span></div>`).join("")}</div>`;
+  else if(q.t==="tc1"||q.t==="tc2"||q.t==="tc3"){const b=gBlanks(q.t),rows=q.t==="tc1"?5:3;
+    ctl=`<div class="gtc">${Array.from({length:b},(_,bk)=>`<div class="gtccol">${b>1?`<div class="h">Blank (${["i","ii","iii"][bk]})</div>`:""}<table>${Array.from({length:rows},(_,r)=>{const k=(q.t==="tc1"?0:3*bk)+r;return `<tr><td class="${ch.includes(k)?"sel":""}" data-k="${k}" data-b="${bk}" tabindex="0">${lab(k)}</td></tr>`}).join("")}</table></div>`).join("")}</div>`}
+  else if(q.t==="sp")ctl=sents?`<p class="gnote">Click a sentence in the passage.${ch.length?` Selected: sentence ${ch[0]+1}.`:""}</p>`:`<div class="gopts">${Array.from({length:n},(_,k)=>`<div class="gopt ${ch[0]===k?"sel":""}" data-k="${k}" tabindex="0"><span class="gov"></span><span class="glab">Sentence ${k+1}</span></div>`).join("")}</div>`;
+  else if(q.t==="ne"){const u=q.u||"",pre=/^[$€£¥₹]/.test(u);ctl=`<div class="gne">${pre?`<span class="unit">${esc(u)}</span>`:""}<input id="gNe" inputmode="decimal" maxlength="12" value="${esc(ch[0]||"")}" aria-label="Answer" autocomplete="off">${u&&!pre?`<span class="unit">${esc(u)}</span>`:""}</div>`}
+  else if(q.t==="nf")ctl=`<div class="gnf"><input id="gNfA" inputmode="numeric" maxlength="8" value="${esc(ch[0]||"")}" aria-label="Numerator" autocomplete="off"><hr><input id="gNfB" inputmode="numeric" maxlength="8" value="${esc(ch[1]||"")}" aria-label="Denominator" autocomplete="off"></div>`;
+  const src=IMGC[imgKey(cur,q.no)];
+  const right=`<div class="gpane">${dir?`<div class="gdir">${dir}</div>`:""}<div class="gq ${split?"":"solo"}">
+    ${q.q?`<div class="gstem mk" data-mk="s">${mk.s??esc(q.q)}</div>`:""}
+    ${src?`<img class="gqimg" src="${src}" alt="Question ${rel+1}">`:""}${ctl}</div><div class="gpill"><span>${gPill(q)}</span></div></div>`;
+  return `<div class="gwrap" id="pvBody">${left}${right}</div>`;
+}
+function gEssay(M,c){
+  const s=M.sections[c.sec],src=IMGC[imgKey(cur,"aw"+c.sec)];
+  return `<div class="gessay"><div class="l">${s.prompt?`<div class="prompt">${esc(s.prompt)}</div>`:""}${src?`<img class="gqimg" src="${src}" alt="Prompt" style="padding:4px">`:""}${s.instr?`<div class="instr">${esc(s.instr)}</div>`:""}${!s.prompt&&!src?`<div class="instr">Use the Issue statement from your book.</div>`:""}</div>
+  <div class="r"><div class="etools"><button id="eCut">Cut</button><button id="ePaste">Paste</button><button id="eUndo">Undo</button><button id="eRedo">Redo</button></div><textarea id="gEss" spellcheck="false" aria-label="Your response">${esc(S.p.gre.essays[c.sec]||"")}</textarea></div></div>`;
+}
+function gReview(M,p,c){
+  const G=p.gre,so=G.rvSort||{k:"n",d:1},ord={"Answered":0,"Incomplete":1,"Not Answered":2,"Not Encountered":3};
+  const rows=[];for(let k=c.start;k<c.start+c.n;k++)rows.push({k,st:gStatus(k),m:p.flags.includes(p.order[k])});
+  rows.sort((x,y)=>so.k==="st"?(ord[x.st]-ord[y.st])*so.d||x.k-y.k:so.k==="m"?((y.m?1:0)-(x.m?1:0))*so.d||x.k-y.k:(x.k-y.k)*so.d);
+  if(G.rvSel==null)G.rvSel=p.pos;
+  const half=Math.ceil(rows.length/2),parts=[rows.slice(0,half),rows.slice(half)],lab={n:"Number",st:"Status",m:"Marked"};
+  const tbl=rs=>`<table class="grvt"><tr>${["n","st","m"].map(k=>`<th data-sort="${k}">${lab[k]}${so.k===k?" ▾":""}</th>`).join("")}</tr>${rs.map(r=>`<tr class="${r.st==="Not Encountered"?"nenc":""} ${G.rvSel===r.k?"cur":""}" data-k="${r.k}"><td>${r.k-c.start+1}</td><td>${r.st}</td><td>${r.m?"✔":""}</td></tr>`).join("")}</table>`;
+  return `<div class="gpg" style="max-width:1000px"><h2>Review</h2><p>This page presents information about questions in the current section. You may sort the questions by <b>Number</b>, <b>Status</b>, and <b>Marked</b>. The question you were on is selected and highlighted by default. Questions you have encountered have a status of <b>Answered</b>, <b>Incomplete</b>, or <b>Not Answered</b>. An <b>Incomplete</b> status indicates you have selected more or fewer options than the question requires. Questions you have not encountered have a status of <b>Not Encountered</b>. Marked questions are indicated with a ✔.</p>
+  <p>To return to the question you were on, select <b>Return</b>. To go to a different question, select that question and select <b>Go to Question</b>. You will be unable to go to questions that have a status of <b>Not Encountered</b>.</p>
+  <div class="grvw">${parts.filter(x=>x.length).map((x,i)=>`<div><h4>${i===0?(parts[1].length?"First":"All")+` ${x.length} Rows`:`Last ${x.length} Rows`} Sorted by ${lab[so.k]} in ${so.d>0?"Ascending":"Descending"} Order</h4>${tbl(x)}</div>`).join("")}</div></div>`;
+}
+const GHOW={mc:"Select one oval.",qc:"Compare Quantity A and Quantity B, using additional information centered above the two quantities if such information is given. Select one of the four ovals.",ma:"Select every box that applies. You get credit only if you select all the correct choices and no others.",m2:"Select exactly two boxes. You get credit only if both are correct.",tc1:"Select one entry for the blank.",tc2:"Select one entry from each column. You get credit only if every blank is correct.",tc3:"Select one entry from each column. You get credit only if every blank is correct.",se:"Select exactly two boxes. You get credit only if both choices are correct.",sp:"Click the sentence in the passage.",ne:"Type an integer or a decimal; use - for negative numbers. Backspace to erase. The calculator’s Transfer Display button copies its result into the box. Equivalent forms (2.5, 2.50) are accepted.",nf:"Type the numerator and the denominator in their boxes. Fractions do not need to be reduced to lowest terms."};
+function gHelp(M,c){
+  const t=S.p.gre.help||"sec",s=M.sections[c.sec];
+  const types=s.kind==="AW"?[]:[...new Set(S.p.order.slice(c.start,c.start+c.n).map(qi=>M.questions[qi].t))];
+  const sec=`<h2>Section Directions</h2>${gIntro(M,c)}${types.length?`<h3 class="gh3">Question types in this section</h3><table class="gt">${types.map(k=>`<tr><td style="width:240px"><b>${GTYPES[k].name}</b></td><td>${GHOW[k]}</td></tr>`).join("")}</table>`:""}${s.kind==="AW"?`<p>Write your response in the box on the right. Use <b>Cut</b>, <b>Paste</b>, <b>Undo</b> and <b>Redo</b>, or your keyboard. There is no spell checker. Select <b>Next</b> when you are done; you will be asked to confirm before leaving the section.</p>`:""}`;
+  const gen=`<h2>General Test Information</h2><h3 class="gh3">Timing Information</h3><p>Each section has its own time limit, shown in the section directions. The timer keeps running while Help or Review is open, as in the real test. You can hide the timer with <b>Hide Time</b>.</p><h3 class="gh3">Test Information</h3><p>Use scratch paper to work out your answers; only the answers you select on screen count.</p><p>Within a timed section you may skip any question and return to it later before you exit the section. You should answer as many questions as possible during the test and manage your time with this in mind. Use the <b>Review</b> button at any time during the test to review which questions you have answered and which questions you have skipped.</p><p>Once you leave a section, you cannot return to it.</p>`;
+  const row=(b,x)=>`<tr><td style="width:130px;padding:10px 8px">${b}</td><td>${x}</td></tr>`,B=(l,ic,cls="")=>`<span class="tbtn ${cls}" style="display:inline-flex;width:84px">${l}${ic}</span>`;
+  const tools=`<h2>Testing Tools</h2><table class="gt">${(s.kind==="AW"?"":row(B("Exit Section",GI.exit,"exit"),"Leave this section before time runs out. You will be asked to confirm. Once you leave a section, you cannot return to it."))
+    +(s.kind==="Q"?row(B("Calc",GI.calc),"Open or close the on-screen calculator. It follows the order of operations. Drag it to move it. <b>Transfer Display</b> copies the result into a numeric-entry box."):"")
+    +(s.kind==="AW"?"":row(B("Mark",GI.mark(false)),"Mark a question to find it easily on the Review screen. Select Mark again to remove the mark. Questions still marked at the end go into your error log as “Forgot how”."))
+    +(s.kind==="AW"?"":row(B("Review",GI.review),"See the status of every question in this section and which ones you marked. Go to any question you have already seen."))
+    +row(B("Help",GI.help),"Open these help pages. The timer keeps running.")+(s.kind==="AW"?"":row(B("Back",GI.back,"blue"),"Go to the previous question."))
+    +row(B("Next",GI.next,"blue"),s.kind==="AW"?"Finish the essay and leave the section (after a confirmation).":"Go to the next question. After the last question, Next takes you to the End of Section screen.")
+    +row(`<span>⊖ Hide Time</span>`,"Hide or show the time remaining.")
+    +(S.p.mode!=="exam"?row(B("Pause",GI.pause),"Practice mode only: stop the timer. Comment, Highlight and Strike are also practice-mode tools; the real test doesn’t have them."):"")}</table>`;
+  return `<div class="gtabs">${[["sec","Section Directions"],["gen","General Directions"],["tools","Testing Tools"]].map(([k,l])=>`<button data-tab="${k}" class="${t===k?"on":""}">${l}</button>`).join("")}</div><div class="gpg">${t==="sec"?sec:t==="gen"?gen:tools}<p>Select <b>Return</b> to go on.</p></div>`;
+}
+function gSet(v){const p=S.p,qi=p.order[p.pos];if(v&&v.length)p.answers[qi]=v;else delete p.answers[qi];save()}
+function gWire(M,p,G,c,sec){
+  const on=(id,fn)=>{const b=$("#"+id);if(b&&!b.disabled)b.onclick=fn};
+  $("#gHide")&&($("#gHide").onclick=()=>{G.hide=!G.hide;save();render()});
+  $("#unpause").onclick=()=>{S.paused=false;S.mark=Date.now();render()};
+  $("#exitHome").onclick=()=>{clearInterval(tickId);save();gCloseCalc();view="mock";render()};
+  on("gPause",()=>{S.paused=true;save();render()});
+  on("gCont",()=>{
+    if(G.phase==="intro"){G.phase="q";p.pos=c.start;save();render()}
+    else if(G.phase==="confirm"){greEndSection(false)}
+    else if(G.phase==="finished"){if(G.si<G.secs.length-1){G.si++;G.phase="intro";p.pos=G.secs[G.si].start;p.remaining=G.secs[G.si].remain;save();render()}else greFinish(false)}
+  });
+  on("gHelp",()=>{G.ret=G.phase;G.phase="help";G.help="sec";render()});
+  on("gHRet",()=>{G.phase=G.ret||"q";render()});
+  document.querySelectorAll(".gtabs button").forEach(b=>b.onclick=()=>{G.help=b.dataset.tab;render()});
+  on("gNext",()=>{
+    if(sec.kind==="AW"){G.essays[c.sec]=$("#gEss").value;G.phase="confirm";G.ck="exit";save();render();return}
+    if(p.pos<c.start+c.n-1){p.pos++;save();render()}else{G.phase="confirm";G.ck="end";render()}
+  });
+  on("gBack",()=>{if(p.pos>c.start){p.pos--;render()}});
+  on("gExit",()=>{G.phase="confirm";G.ck="exit";render()});
+  on("gRet",()=>{if(sec.kind==="AW"){G.phase="q";render();return}G.phase="q";render()});
+  on("gMark",()=>{const qi=p.order[p.pos];p.flags=p.flags.includes(qi)?p.flags.filter(x=>x!==qi):p.flags.concat(qi);save();render()});
+  on("gRev",()=>{G.phase="review";G.rvSel=p.pos;render()});
+  on("gGo",()=>{if(G.rvSel!=null&&p.seen.includes(p.order[G.rvSel])){p.pos=G.rvSel;G.phase="q";render()}});
+  on("gCalcB",()=>{gcalc?gCloseCalc():gOpenCalc();render()});
+  on("gCom",()=>{const qi=p.order[p.pos];showModal(`<h3>Comment</h3><textarea id="gComT" style="width:100%;min-height:140px">${esc(p.comments[qi]||"")}</textarea><div class="row end"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="gComOk">Save</button></div>`);$("#gComT").focus();$("#gComOk").onclick=()=>{const v=$("#gComT").value.trim();if(v)p.comments[qi]=v;else delete p.comments[qi];save();closeModal()}});
+  ["gHl","gSt"].forEach(id=>{const b=$("#"+id);if(b)b.onmousedown=e=>e.preventDefault()});
+  on("gHl",()=>mark("hl"));on("gSt",()=>toggleStrike());
+  document.querySelectorAll(".grvt th").forEach(th=>th.onclick=()=>{const k=th.dataset.sort,so=G.rvSort||{k:"n",d:1};G.rvSort=so.k===k?{k,d:-so.d}:{k,d:1};render()});
+  document.querySelectorAll(".grvt tr[data-k]").forEach(tr=>{const k=+tr.dataset.k;tr.onclick=()=>{if(!p.seen.includes(p.order[k]))return;G.rvSel=k;render()};tr.ondblclick=()=>{if(p.seen.includes(p.order[k])){p.pos=k;G.phase="q";render()}}});
+  if(G.phase==="q"&&sec.kind!=="AW"){
+    const qi=p.order[p.pos],q=M.questions[qi],ch=p.answers[qi]||[];
+    const act=(el,fn)=>{el.onclick=e=>{const s=getSelection();if(s&&!s.isCollapsed)return;fn()};el.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();fn()}}};
+    document.querySelectorAll(".gopt").forEach(el=>act(el,()=>{const k=+el.dataset.k;
+      if(q.t==="ma"||q.t==="se"||q.t==="m2"){const a=ch.slice(),j=a.indexOf(k);j>=0?a.splice(j,1):a.push(k);gSet(a.sort((x,y)=>x-y))}else gSet([k]);
+      render();const f=document.querySelector(`.gopt[data-k="${k}"]`);f&&f.focus()}));
+    document.querySelectorAll(".gtccol td").forEach(el=>act(el,()=>{const k=+el.dataset.k,b=+el.dataset.b;
+      if(q.t==="tc1"){gSet(ch[0]===k?[]:[k])}else{let a=ch.filter(x=>Math.floor(x/3)!==b);if(!ch.includes(k))a.push(k);gSet(a.sort((x,y)=>x-y))}render()}));
+    document.querySelectorAll(".snt").forEach(el=>el.onclick=()=>{const k=+el.dataset.s;gSet(ch[0]===k?[]:[k]);render()});
+    const ne=$("#gNe");if(ne)ne.oninput=()=>{const v=ne.value.replace(/[^0-9.\-]/g,"");if(v!==ne.value)ne.value=v;gSet(v?[v]:[])};
+    const fa=$("#gNfA"),fb=$("#gNfB");if(fa){const u=()=>{[fa,fb].forEach(x=>{const v=x.value.replace(/[^0-9\-]/g,"");if(v!==x.value)x.value=v});gSet(fa.value||fb.value?[fa.value,fb.value]:[])};fa.oninput=u;fb.oninput=u}
+  }
+  if(G.phase==="q"&&sec.kind==="AW"){
+    const ta=$("#gEss");let undo=[],redo=[],lastV=ta.value;
+    const snap=()=>{if(ta.value!==lastV){undo.push(lastV);if(undo.length>200)undo.shift();redo=[];lastV=ta.value}};
+    const upd=()=>{$("#eUndo").disabled=!undo.length;$("#eRedo").disabled=!redo.length};
+    const keep=()=>{G.essays[c.sec]=ta.value;save()};
+    ta.addEventListener("input",()=>{snap();G.essays[c.sec]=ta.value;upd()});ta.addEventListener("blur",keep);
+    $("#eCut").onclick=async()=>{const a=ta.selectionStart,b=ta.selectionEnd;if(a===b)return;const t=ta.value.slice(a,b);G.clip=t;try{await navigator.clipboard.writeText(t)}catch(e){}ta.setRangeText("",a,b,"end");snap();keep();upd();ta.focus()};
+    $("#ePaste").onclick=async()=>{let t=G.clip||"";try{t=await navigator.clipboard.readText()||t}catch(e){}if(!t)return;ta.setRangeText(t,ta.selectionStart,ta.selectionEnd,"end");snap();keep();upd();ta.focus()};
+    $("#eUndo").onclick=()=>{if(!undo.length)return;redo.push(ta.value);ta.value=lastV=undo.pop();keep();upd();ta.focus()};
+    $("#eRedo").onclick=()=>{if(!redo.length)return;undo.push(ta.value);ta.value=lastV=redo.pop();keep();upd();ta.focus()};
+    upd();ta.focus();
+  }
+  if(gcalc&&G.phase==="q"&&sec.kind==="Q")gDrawCalc();else $("#gCalcBox")?.remove();
+}
+/* GRE calculator: order of operations, memory, square root, Transfer Display */
+function gOpenCalc(){gcalc={tok:[],ent:"0",fresh:true,entered:true,mem:0,err:false,x:null,y:null}}
+function gCloseCalc(){$("#gCalcBox")?.remove();gcalc=null}
+function gcFmt(v){if(!isFinite(v)||Math.abs(v)>=1e10)return null;let s=String(parseFloat(v.toPrecision(10)));if(/e/.test(s))s=v.toFixed(10).replace(/\.?0+$/,"");if(s.replace(/[-.]/g,"").length>10)s=String(parseFloat(v.toPrecision(9)));return s}
+function gcEval(tok){const out=[],ops=[],pr={"+":1,"−":1,"×":2,"÷":2};const ap=()=>{const o=ops.pop(),b=out.pop(),a=out.pop();out.push(o==="+"?a+b:o==="−"?a-b:o==="×"?a*b:a/b)};
+  for(const t of tok){if(typeof t==="number")out.push(t);else if(t==="(")ops.push(t);else if(t===")"){while(ops.length&&ops[ops.length-1]!=="(")ap();ops.pop()}else{while(ops.length&&ops[ops.length-1]!=="("&&pr[ops[ops.length-1]]>=pr[t])ap();ops.push(t)}}
+  while(ops.length){if(ops[ops.length-1]==="("){ops.pop();continue}ap()}return out.length?out[0]:0}
+const gIsOp=t=>t==="+"||t==="−"||t==="×"||t==="÷";
+function gcKey(k){
+  const C=gcalc;if(!C)return;if(C.err&&k!=="C"&&k!=="CE")return;
+  const setVal=v=>{const s=gcFmt(v);if(s==null){C.err=true;C.ent="Error"}else C.ent=s;C.entered=true;C.fresh=true};
+  if(/^[0-9.]$/.test(k)){if(C.fresh){C.ent=k==="."?"0.":k;C.fresh=false}else{if(k==="."&&C.ent.includes("."))return;if(C.ent.replace(/[-.]/g,"").length>=10)return;C.ent=C.ent==="0"&&k!=="."?k:C.ent==="-0"&&k!=="."?"-"+k:C.ent+k}C.entered=true}
+  else if(gIsOp(k)){if(C.entered)C.tok.push(+C.ent);else if(C.tok.length&&gIsOp(C.tok[C.tok.length-1]))C.tok.pop();else if(!C.tok.length||C.tok[C.tok.length-1]==="(")C.tok.push(+C.ent);C.tok.push(k);C.entered=false;C.fresh=true}
+  else if(k==="("){C.tok.push("(");C.entered=false;C.fresh=true}
+  else if(k===")"){let o=0;for(const t of C.tok){if(t==="(")o++;if(t===")")o--}if(o<=0)return;if(C.entered)C.tok.push(+C.ent);else if(gIsOp(C.tok[C.tok.length-1]))C.tok.pop();let j=C.tok.length-1;while(C.tok[j]!=="(")j--;const inner=C.tok.splice(j);inner.shift();setVal(gcEval(inner))}
+  else if(k==="="){if(C.entered)C.tok.push(+C.ent);else if(gIsOp(C.tok[C.tok.length-1]))C.tok.pop();if(!C.tok.length)return;setVal(gcEval(C.tok));C.tok=[]}
+  else if(k==="√"){const v=+C.ent;if(v<0){C.err=true;C.ent="Error"}else setVal(Math.sqrt(v))}
+  else if(k==="±"){if(C.ent!=="0"&&C.ent!=="Error"){C.ent=C.ent.startsWith("-")?C.ent.slice(1):"-"+C.ent;C.entered=true}}
+  else if(k==="C")Object.assign(C,{tok:[],ent:"0",fresh:true,entered:true,err:false});
+  else if(k==="CE"){C.ent="0";C.fresh=true;C.entered=true;C.err=false}
+  else if(k==="M+"){C.mem+=+C.ent||0;C.fresh=true}else if(k==="MR")setVal(C.mem);else if(k==="MC")C.mem=0;
+  else if(k==="TR"){if(C.err)return;const v=C.ent,ne=$("#gNe");if(ne){ne.value=v;ne.oninput&&ne.oninput()}else{const fa=$("#gNfA");if(fa){const tg=document.activeElement===$("#gNfB")?$("#gNfB"):fa;tg.value=v.replace(/\..*/,"");tg.oninput&&tg.oninput()}}}
+  gDrawCalc();
+}
+function gDrawCalc(){
+  if(!gcalc)return;let box=$("#gCalcBox");
+  const p=S&&S.p,q=p&&p.gre&&p.gre.phase==="q"?DB.mocks[cur].questions[p.order[p.pos]]:null,canTr=q&&(q.t==="ne"||q.t==="nf");
+  if(!box){box=document.createElement("div");box.className="gcalc";box.id="gCalcBox";(document.querySelector(".gre")||document.body).appendChild(box);if(gcalc.x!=null){box.style.left=gcalc.x+"px";box.style.top=gcalc.y+"px";box.style.right="auto"}}
+  const keys=[["MR","MC","M+","(",")"],["7","8","9","÷","C"],["4","5","6","×","CE"],["1","2","3","−","√"],["±","0",".","+","="]];
+  const cls=k=>/^M/.test(k)?"mem":k==="C"||k==="CE"?"org":/^[0-9.]$/.test(k)?"":"blu";
+  let o=0;for(const t of gcalc.tok){if(t==="(")o++;if(t===")")o--}
+  box.innerHTML=`<div class="ch" id="gCalcH"><button id="gCalcX" aria-label="Close calculator">×</button></div><div class="cd"><i>${gcalc.mem?"M":""}</i><span>${esc(gcalc.ent.includes(".")||gcalc.ent==="Error"?gcalc.ent:gcalc.ent+".")}</span></div>
+    <div class="ck">${keys.flat().map(k=>`<button data-k="${k}" class="${cls(k)}" ${k===")"&&o<=0?"disabled":""}>${k}</button>`).join("")}</div><button class="tr" id="gCalcTr" ${canTr?"":"disabled"}>Transfer Display</button>`;
+  box.querySelectorAll(".ck button").forEach(b=>b.onmousedown=e=>{e.preventDefault();gcKey(b.dataset.k)});
+  $("#gCalcTr").onmousedown=e=>{e.preventDefault();gcKey("TR")};
+  $("#gCalcX").onclick=()=>{gCloseCalc();render()};
+  $("#gCalcH").onmousedown=e=>{if(e.target.id==="gCalcX")return;const r=box.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
+    const mv=ev=>{gcalc.x=Math.max(0,Math.min(innerWidth-r.width,ev.clientX-dx));gcalc.y=Math.max(0,Math.min(innerHeight-40,ev.clientY-dy));box.style.left=gcalc.x+"px";box.style.top=gcalc.y+"px";box.style.right="auto"};
+    const up=()=>{removeEventListener("mousemove",mv);removeEventListener("mouseup",up)};addEventListener("mousemove",mv);addEventListener("mouseup",up)};
+}
+document.addEventListener("keydown",e=>{
+  if(!gcalc||view!=="exam"||!S||!S.p.gre)return;const a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"))return;
+  const m={"*":"×","/":"÷","-":"−","+":"+","Enter":"=","=":"=","(":"(",")":")","Escape":"C"}[e.key];
+  if(/^[0-9.]$/.test(e.key)){gcKey(e.key);e.preventDefault()}else if(m){gcKey(m);e.preventDefault()}
+});
+
+/* ---------- finish + results ---------- */
+function greFinish(timeUp){
+  clearInterval(tickId);gCloseCalc();closeModal();
+  const M=DB.mocks[cur],p=S.p,G=p.gre;let score=0;const by={};
+  p.order.forEach(i=>{const q=M.questions[i],ok=isRight(q,p.answers[i]);if(ok)score++;const d=q.d||gSecLabel(M,q.sec);by[d]=by[d]||{r:0,t:0};by[d].t++;if(ok)by[d].r++});
+  const secs=G.secs.map(c=>{const s=M.sections[c.sec],ks=p.order.slice(c.start,c.start+c.n);return {sec:c.sec,kind:s.kind,label:gSecLabel(M,c.sec),limit:c.limit,used:Math.min(c.limit,c.used),timeUp:!!c.timeUp,n:c.n,right:ks.filter(i=>isRight(M.questions[i],p.answers[i])).length}});
+  const used=secs.reduce((a,x)=>a+x.used,0);
+  const a={kind:p.kind,mode:p.mode||"exam",order:p.order,answers:p.answers,flags:p.flags,comments:p.comments||{},qtime:p.qtime||{},score,total:p.order.length,by,started:p.started,finished:Date.now(),usedMs:used,limitMs:p.limit,timeUp:secs.some(x=>x.timeUp),qcount:M.questions.length,breaks:[],brkSkipped:false,gre:{secs,essays:G.essays,secOnly:!!G.secOnly}};
+  M.attempts.push(a);M.progress=null;
+  gAutoLog(M,a,M.attempts.length-1);save();
+  S=null;cur=+cur;view="mock";UI.mockTab="qr";UI.filter="all";UI.sel[cur]=M.attempts.length-1;render();
+  if(timeUp)toast("Time’s up. Your exam was submitted automatically.");
+}
+function greResultExtra(M,a){
+  if(!a.gre)return "";
+  const rows=a.gre.secs.map(s=>`<tr><td>${esc(s.label)}</td><td>${s.kind==="AW"?"Essay":`${s.right} / ${s.n}`}</td><td>${s.kind==="AW"?"–":Math.round(s.right/Math.max(1,s.n)*100)+"%"}</td><td>${fmtHMS(s.used)} of ${fmtHMS(s.limit)}${s.timeUp?" · time ran out":""}</td></tr>`).join("");
+  const ess=Object.entries(a.gre.essays||{}).map(([si,t])=>{const s=M.sections[si]||{},w=String(t||"").trim().split(/\s+/).filter(Boolean).length;return `<div class="rv-card"><p><b>${esc(gSecLabel(M,+si))}:</b> ${esc(s.prompt||"")}</p><div style="white-space:pre-wrap;max-height:300px;overflow:auto;border:1px solid #ddd;padding:8px">${esc(t)||'<span class="note">(empty)</span>'}</div><p class="note">${w} words · <button class="lnk u gCopyEss" data-s="${si}">Copy prompt and essay</button></p></div>`}).join("");
+  return `<h2 class="sh-h2">Sections</h2><div class="rv-card"><table class="rv-t sh-t"><thead><tr><th>Section</th><th>Correct</th><th>% Correct</th><th>Time used</th></tr></thead><tbody>${rows}</tbody></table></div>${ess}`;
+}
+function greQReview(){
+  const M=DB.mocks[QR.m],a=M.attempts[QR.ai],k=QR.k,i=a.order[k],q=M.questions[i],ch=a.answers[i]||[],pos=QR.list.indexOf(k),ok=isRight(q,ch);
+  const src=IMGC[imgKey(QR.m,q.no)],ps=gPsg(M,q.g),pimg=gPsgImg(QR.m,q.g);
+  const letters=!["ne","nf"].includes(q.t);const n=gN(q);
+  const opts=letters?`<div class="pv-opts">${Array.from({length:n},(_,j)=>`<div class="pv-opt ro ${q.a.includes(j)?"is-ok":ch.includes(j)?"is-bad":""}"><span class="let">${GLET[j]}.</span><span class="txt">${q.t==="qc"?GQC[j]:q.t==="sp"?"Sentence "+(j+1):esc(q.o&&q.o[j]||"")}</span>${q.a.includes(j)?`<span class="tag ok">${IC.okc}Correct answer</span>`:ch.includes(j)?`<span class="tag bad">${IC.badc}Your answer</span>`:""}</div>`).join("")}</div>`:"";
+  const le=DB.log&&DB.log.find(e=>e.m===QR.m&&e.finished===a.finished&&e.qi===i);
+  $("#app").innerHTML=`<div class="pv qrv">
+    <div class="pv-head"><div class="pv-title">${esc(mName(QR.m))} – Question Review</div><div class="pv-meta"><span>${IC.count}<span>${pos+1} of ${QR.list.length}</span></span></div></div>
+    <div class="pv-tools"><div class="l"><button id="qBack">${IC.left}<span><u>B</u>ack to results</span></button></div><div class="r"><span class="qr-verdict ${!ch.length?"skip":ok?"ok":"bad"}">${!ch.length?"Not answered":ok?"Correct":"Incorrect"}</span></div></div>
+    <div class="pv-body" id="pvBody"><div class="qr-no">${esc(gSecLabel(M,q.sec))} · Question ${k+1} · ${GTYPES[q.t]?GTYPES[q.t].name:""}</div>
+      ${ps&&ps.text?`<details class="xp"><summary>Passage</summary><div class="xp-t" style="white-space:pre-wrap">${esc(ps.text)}</div></details>`:""}${pimg?`<img class="qimg" src="${pimg}" alt="Passage">`:""}
+      ${q.q?`<div class="stem">${esc(q.q)}</div>`:""}${src?`<img class="qimg" src="${src}" alt="Question">`:""}${opts}
+      <div class="xp"><h3>Explanation</h3><div class="xp-t" style="white-space:pre-wrap">${q.e?esc(q.e):"No explanation was provided for this question."}</div>
+        <p class="xp-meta">Your answer: <b>${esc(gFmt(q,ch))}</b> · Correct answer: <b>${esc(gKeyFmt(q))}</b>${a.qtime&&a.qtime[i]!=null?` · Time on this question: <b>${fmtSecs(a.qtime[i])}</b>`:""}${a.flags.includes(i)?" · Marked":""}</p>
+        ${a.comments&&a.comments[i]?`<p class="xp-meta">Your comment: ${esc(a.comments[i])}</p>`:""}
+        <p class="xp-meta">Error log: ${le?`<b>${GWHAT[le.what]}</b>${le.topic?" · "+esc(le.topic):""}${le.rule?" · "+esc(le.rule):""}`:"not logged"} <button class="lnk u" id="qLog">${le?"Edit":"Add to error log"}</button></p></div>
+    </div>
+    <div class="pv-foot"><div class="lft"></div><div class="r">${pos>0?`<button id="qPrev">${IC.left}<u>P</u>revious</button>`:""}${pos<QR.list.length-1?`<button id="qNext"><u>N</u>ext${IC.right}</button>`:""}</div></div></div>`;
+  $("#pvBody").scrollTop=0;
+  $("#qBack").onclick=()=>{view="mock";render()};
+  $("#qPrev")&&($("#qPrev").onclick=()=>qrStep(-1));
+  $("#qNext")&&($("#qNext").onclick=()=>qrStep(1));
+  $("#qLog").onclick=()=>gLogDialog(le||gEntry(M,QR.m,a,i,"forgot"),!le);
+}
+function greSettings(m){
+  const M=DB.mocks[m];
+  showModal(`<h3>Exam settings</h3><p class="note">Minutes per section. Real test: Writing 30 · Verbal 12 Q = 18, 15 Q = 23 · Quant 12 Q = 21, 15 Q = 26.</p>
+    <table class="mtab">${M.sections.map((s,i)=>`<tr><td>${esc(gSecLabel(M,i))}</td><td>${s.kind==="AW"?"essay":M.questions.filter(q=>q.sec===i).length+" questions"}</td><td><input type="number" class="gMin" data-i="${i}" min="1" max="300" step="0.5" value="${s.min}"> min</td></tr>`).join("")}</table>
+    ${M.progress?`<p class="note">Changes apply from your next attempt.</p>`:""}<div class="row end"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="gSetOk">Save</button></div>`);
+  $("#gSetOk").onclick=()=>{for(const inp of document.querySelectorAll(".gMin")){const v=+inp.value;if(!(v>0))return toast("Enter the minutes for each section.");M.sections[+inp.dataset.i].min=v}M.minutes=gTotalMin(M);save();closeModal();render();toast("Exam settings saved")};
+}
+
+/* ---------- error log (GRE): still Marked at the end = Forgot how; wrong and not marked = Knew it but slipped ---------- */
+const GWHAT={forgot:"Forgot how",slipped:"Knew it but slipped"};
+function gEntry(M,m,a,i,what){const q=M.questions[i];return {id:Date.now()+Math.random(),m,finished:a.finished,qi:i,date:a.finished,exam:mName(m),sec:gSecLabel(M,q.sec),kind:M.sections[q.sec].kind,no:q.no,num:a.order.indexOf(i)+1,type:GTYPES[q.t]?GTYPES[q.t].name:"",topic:q.d||"",what,rule:"",yours:gFmt(q,a.answers[i]),key:gKeyFmt(q),secs:a.qtime&&a.qtime[i]!=null?Math.round(a.qtime[i]/1000):null}}
+function gAutoLog(M,a,ai){
+  DB.log=DB.log||[];
+  a.order.forEach(i=>{const q=M.questions[i],ch=a.answers[i]||[],ok=isRight(q,ch);
+    const what=a.flags.includes(i)?"forgot":ch.length&&!ok?"slipped":null;if(!what)return;
+    DB.log.push(gEntry(M,cur,a,i,what))});
+}
+function gLogDialog(e,isNew){
+  const topics=[...new Set((DB.log||[]).map(x=>x.topic).filter(Boolean))].sort();
+  showModal(`<h3>Error log${e.exam?` · ${esc(e.exam)}${e.num?`, question ${e.num}`:""}`:""}</h3>
+    ${e.type?`<p class="note">${esc(e.sec||"")} · ${esc(e.type)} · your answer <b>${esc(e.yours||"–")}</b> · correct <b>${esc(e.key||"–")}</b>${e.secs!=null?` · ${e.secs} s`:""}</p>`:`<p class="lbl">Source</p><input type="text" id="gLgS" style="width:100%" value="${esc(e.exam||"")}" placeholder="e.g. Manhattan ch.10 Q14">`}
+    <p class="lbl">Topic</p><input type="text" id="gLgT" list="gLgTl" style="width:100%" value="${esc(e.topic||"")}" placeholder="e.g. Ratios, Inequalities, TC vocabulary, RC inference"><datalist id="gLgTl">${topics.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
+    <p class="lbl">What went wrong</p><select id="gLgW"><option value="forgot">Forgot how</option><option value="slipped" ${e.what==="slipped"?"selected":""}>Knew it but slipped</option></select>
+    <p class="lbl">Rule to remember</p><textarea id="gLgR" style="width:100%;min-height:80px">${esc(e.rule||"")}</textarea>
+    <div class="row end">${isNew?"":`<button class="btn ghost" id="gLgDel" style="margin-right:auto">Remove from log</button>`}<button class="btn ghost" data-close>Cancel</button><button class="btn" id="gLgOk">Save</button></div>`);
+  $("#gLgOk").onclick=()=>{e.topic=$("#gLgT").value.trim();e.what=$("#gLgW").value;e.rule=$("#gLgR").value.trim();if($("#gLgS"))e.exam=$("#gLgS").value.trim();DB.log=DB.log||[];if(isNew)DB.log.push(e);save();closeModal();render()};
+  $("#gLgDel")&&($("#gLgDel").onclick=()=>{DB.log=DB.log.filter(x=>x!==e);save();closeModal();render()});
+}
+function greErrLog(){
+  const L=(DB.log||[]).slice().sort((a,b)=>b.date-a.date),f=UI.logF||"all",rows=L.filter(e=>f==="all"||e.kind===f||e.what===f);
+  const cnt=k=>L.filter(e=>e.what===k).length,byT={};L.forEach(e=>{const t=e.topic||"(no topic)";byT[t]=(byT[t]||0)+1});
+  return `<p class="sh-sub">Your list of mistakes to review. It fills itself after each GRE exam: a question still <b>Marked</b> at the end of a section goes in as <b>Forgot how</b> (even if you got it right), and a wrong answer you didn’t mark goes in as <b>Knew it but slipped</b>. Questions left blank and not marked are not added. Click <b>Edit</b> to add the topic and the rule to remember, or to change the category. Use <b>Add entry by hand</b> for mistakes made outside MOCKA.</p>
+   <div class="tiles">${tile("Entries",L.length)}${tile("Forgot how",cnt("forgot"))}${tile("Knew it but slipped",cnt("slipped"))}${tile("Top topics",Object.entries(byT).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([t,n])=>`${esc(t)} (${n})`).join(", ")||"–")}</div>
+   <div class="qr-bar"><select id="gLogF" aria-label="Filter">${[["all","All entries"],["Q","Quant"],["V","Verbal"],["forgot","Forgot how"],["slipped","Knew it but slipped"]].map(([k,l])=>`<option value="${k}" ${f===k?"selected":""}>${l}</option>`).join("")}</select>
+     <span><button class="lnk u" id="gLogAdd">Add entry by hand</button> · <button class="lnk u" id="gLogCsv">Export to Excel (CSV)</button> · <button class="lnk u" id="gLogCopy">Copy as text</button></span></div>
+   ${rows.length?`<div class="rv-card"><table class="rv-t sh-t"><thead><tr><th>Date</th><th>Source</th><th>Type</th><th>Topic</th><th>What went wrong</th><th>Rule to remember</th><th>You / correct</th><th></th></tr></thead><tbody>
+   ${rows.map(e=>`<tr><td>${fmtD(e.date)}</td><td>${esc(e.exam||"")}${e.num?`<br><span class="note">${esc(e.sec||"")} Q${e.num}</span>`:""}</td><td>${esc(e.type||"")}</td><td>${esc(e.topic||"")}</td><td>${GWHAT[e.what]||""}</td><td>${esc(e.rule||"")}</td><td>${esc(e.yours||"")} / ${esc(e.key||"")}</td><td style="white-space:nowrap"><button class="lnk u gLogEd" data-id="${e.id}">Edit</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="rv-card empty"><p>No entries${f!=="all"?" for this filter":""} yet.</p></div>`}`;
+}
+function greErrLogWire(){
+  $("#gLogF")&&($("#gLogF").onchange=e=>{UI.logF=e.target.value;render()});
+  $("#gLogAdd")&&($("#gLogAdd").onclick=()=>gLogDialog({id:Date.now()+Math.random(),date:Date.now(),exam:"",kind:"Q",what:"forgot",topic:"",rule:""},true));
+  document.querySelectorAll(".gLogEd").forEach(b=>b.onclick=()=>{const e=(DB.log||[]).find(x=>String(x.id)===b.dataset.id);if(e)gLogDialog(e,false)});
+  $("#gLogCsv")&&($("#gLogCsv").onclick=()=>{const head=["Date","Source","Section","Question","Question type","Topic","What went wrong","Rule to remember","Your answer","Correct answer","Seconds"];
+    const rows=(DB.log||[]).slice().sort((a,b)=>a.date-b.date).map(e=>[new Date(e.date).toISOString().slice(0,10),e.exam,e.sec,e.num,e.type,e.topic,GWHAT[e.what]||"",e.rule,e.yours,e.key,e.secs??""]);
+    const csv="﻿"+[head,...rows].map(r=>r.map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`gre-error-log-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+  $("#gLogCopy")&&($("#gLogCopy").onclick=async()=>{const t=(DB.log||[]).slice().sort((a,b)=>a.date-b.date).map(e=>`${new Date(e.date).toISOString().slice(0,10)} | ${e.exam||""} ${e.num?e.sec+" Q"+e.num:""} | ${e.type||""} | ${e.topic||""} | ${GWHAT[e.what]||""} | ${e.rule||""} | you ${e.yours||"–"}, correct ${e.key||"–"}`).join("\n");try{await navigator.clipboard.writeText(t);toast("Copied")}catch(_){toast("Copy failed")}});
+}
+function greGuide(){showModal(`<h3>GRE in MOCKA</h3><div class="guide">
+  <p>Switch the sidebar to <b>GRE</b> to see and add GRE exams. GRE exams run in screens laid out like the GRE testing screens, with each section timed on its own.</p>
+  <h4>Add GRE exams</h4><ul><li><b>Ready-made exams</b> (.json file): click <b>Bulk import questions</b> and choose the file. Exams you already have are skipped.</li>
+  <li><b>Your own questions</b>: click <b>Download template</b> while GRE is selected, fill it in (the second sheet explains every column) and use <b>Bulk import questions</b> or <b>Add practice exam</b>. Name images after the question number, e.g. 7.png; a passage image p1.png.</li></ul>
+  <h4>Take an exam</h4><ul><li><b>Full test</b>: every section in order, e.g. Writing 30 min → Verbal 12 Q / 18 min → Quant 12 Q / 21 min → Verbal 15 Q / 23 min → Quant 15 Q / 26 min. You can’t go back to a section.</li>
+  <li><b>One section</b>: practise a single section of an exam. <b>Only the ones I missed</b>: retake the questions you got wrong or skipped.</li>
+  <li><b>Exam mode</b> is like the real test. <b>Practice mode</b> adds Pause, Comment, Highlight and Strike, which the real test doesn’t have.</li>
+  <li>Tools as on the real test: Exit Section, Mark, Review, Help, Back, Next, Hide Time and, in Quant, the calculator with Transfer Display.</li></ul>
+  <h4>Results and error log</h4><ul><li>Results show each section’s score and time, Question Review with explanations, Category Scores and your essays.</li>
+  <li>The <b>Error log</b> tab fills itself: still Marked at the end of a section = <b>Forgot how</b>; wrong and not marked = <b>Knew it but slipped</b>; blank and not marked = not added. Add the topic and the rule to remember.</li></ul>
+  <p class="note">GRE® is a registered trademark of ETS. MOCKA is not affiliated with or endorsed by ETS.</p></div><div class="row end"><button class="btn" data-close>Close</button></div>`)}
+
+/* bulk import of a GRE Excel file: one new exam per Exam number */
+function greBulkDialog(res,found,file){
+  const {out,names,problems}=res,taken=new Set(mockIds().map(mName)),ids=freeIds(found.length),plan=[];let nid=0;
+  found.forEach(m=>{const id=ids[nid++];let nm=names[m]||defName(taken),k=2;if(names[m]&&taken.has(nm)){while(taken.has(`${nm} (${k})`))k++;nm=`${nm} (${k})`}taken.add(nm);plan.push({m,id,nm})});
+  const sum=qs=>{const T={type:"gre",sections:qs.greSecs,questions:qs};return greSecSummary(T)};
+  showModal(`<h3>Import GRE questions</h3>
+    <p>${plan.length} new GRE exam${plan.length>1?"s":""} will be added. Your existing exams are not changed.</p>
+    <table class="mtab">${plan.map(({m,nm})=>`<tr><td>${esc(nm)} <span class="pill ns">New</span></td><td><b>${out[m].length}</b> questions</td><td class="note">${esc(sum(out[m]))}</td></tr>`).join("")}</table>
+    <p class="note">Section times come from the Minutes column (or the GRE defaults). You can change them later in Exam settings.</p>
+    ${problems.length?`<p class="note"><b>${problems.length} row${problems.length>1?"s":""} skipped:</b><br>${problems.slice(0,10).map(esc).join("<br>")}${problems.length>10?"<br>…":""}</p>`:""}
+    <div class="row end"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="mApply">Add ${plan.length} exam${plan.length>1?"s":""}</button></div>`);
+  $("#mApply").onclick=()=>{
+    plan.forEach(({m,id,nm})=>{DB.mocks[id]=newMock(id,nm);applyQuestions(id,out[m],file.name,null)});
+    save();closeModal();xtype="gre";try{localStorage.setItem("mocka-type","gre")}catch(e){}
+    if(plan.length===1)openMock(plan[0].id);else{view="dash";render()}
+    toast(`Added ${plan.length} GRE exam${plan.length>1?"s":""}`);
+  };
+}
+function greMockWire(M,a){
+  document.querySelectorAll(".gCopyEss").forEach(b=>b.onclick=async()=>{const si=b.dataset.s,s=M.sections[si]||{};
+    const t=`GRE Analytical Writing, Issue task.\n\nPrompt: ${s.prompt||""}\n\nInstructions: ${s.instr||""}\n\nMy essay:\n${(a.gre.essays||{})[si]||""}`;
+    try{await navigator.clipboard.writeText(t);toast("Copied. Paste it into a chat to get feedback.")}catch(e){toast("Couldn’t copy in this browser.")}});
+}
+function greEmpty(){
+  shell(`<h1 class="sh-h1">GRE practice</h1><div class="rv-card empty"><p>No GRE exams yet.</p>
+    <p class="note">Import ready-made GRE exams (a .json file) or your own questions from an Excel file based on the GRE template. A GRE exam can be a full test (Writing, Verbal, Quant sections in order, each with its own timer) or a single section or practice set.</p>
+    <div class="row"><button class="btn" id="eImp">Import exams or questions</button><button class="btn ghost" id="eAdd">Add GRE exam</button><button class="btn ghost" id="eTpl">Download GRE template</button><button class="btn ghost" id="eGuide">How GRE works here</button></div></div>`);
+  $("#eImp").onclick=()=>pickFile(null);$("#eAdd").onclick=()=>examDialog(null);$("#eTpl").onclick=greTemplate;$("#eGuide").onclick=greGuide;
+}
 
 /* ---------- keys ---------- */
 function keyLetter(e){const m=/^Key([A-Z])$/.exec(e.code||"");return m?m[1].toLowerCase():(e.key||"").toLowerCase()}
